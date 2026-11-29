@@ -1,0 +1,265 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" fill="none">
+  <defs>
+    <clipPath id="cardClip">
+      <rect x="0.5" y="0.5" width="899" height="299" rx="16" />
+    </clipPath>
+    <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="0.95" fill="#09090B" fill-opacity="0.08" />
+    </pattern>
+    <radialGradient id="crimsonAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.22" />
+      <stop offset="50%" stop-color="#FDA4AF" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#FAFAFA" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="scanGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BE123C" stop-opacity="0" />
+      <stop offset="50%" stop-color="#BE123C" stop-opacity="0.07" />
+      <stop offset="100%" stop-color="#BE123C" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="maskPorcelain" cx="50%" cy="38%" r="64%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="72%" stop-color="#F4F4F5" />
+      <stop offset="100%" stop-color="#D4D4D8" />
+    </radialGradient>
+    <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#E11D48" stop-opacity="0" />
+    </radialGradient>
+    <filter id="maskShadow" x="-25%" y="-25%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="8" stdDeviation="12" flood-color="#09090B" flood-opacity="0.18" />
+    </filter>
+  </defs>
+
+  <style><![CDATA[
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+    .aura {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: auraPulse 6s ease-in-out infinite;
+    }
+    .ring-cw {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinCW 44s linear infinite;
+    }
+    .ring-ccw {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: spinCCW 26s linear infinite;
+    }
+    .ripple-1 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rippleOut 5.5s ease-out infinite;
+    }
+    .ripple-2 {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: rippleOut 5.5s ease-out 2.75s infinite;
+    }
+    .trace-a {
+      stroke-dasharray: 42 360;
+      animation: flowA 4.6s linear infinite;
+    }
+    .trace-b {
+      stroke-dasharray: 28 360;
+      animation: flowB 6.2s linear infinite;
+    }
+    .trace-c {
+      stroke-dasharray: 34 360;
+      animation: flowA 5.4s linear 1.8s infinite;
+    }
+    .scan-beam {
+      animation: scanMove 7.5s ease-in-out infinite;
+    }
+    .ember {
+      animation: riseEmber 6s ease-in-out infinite;
+    }
+    .e2 { animation-duration: 7.4s; animation-delay: 1.1s; }
+    .e3 { animation-duration: 5.2s; animation-delay: 2.3s; }
+    .e4 { animation-duration: 6.8s; animation-delay: 0.6s; }
+    .e5 { animation-duration: 8.1s; animation-delay: 3.0s; }
+    .e6 { animation-duration: 5.9s; animation-delay: 1.7s; }
+    .e7 { animation-duration: 7.0s; animation-delay: 3.8s; }
+    .e8 { animation-duration: 6.3s; animation-delay: 2.6s; }
+
+    .mask-float {
+      animation: floatMask 6s ease-in-out infinite;
+    }
+    .status-dot {
+      animation: blinkDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes auraPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.72; }
+      50% { transform: scale(1.10); opacity: 1; }
+    }
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes rippleOut {
+      0% { transform: scale(0.74); opacity: 0.45; }
+      100% { transform: scale(1.38); opacity: 0; }
+    }
+    @keyframes flowA {
+      from { stroke-dashoffset: 402; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes flowB {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: 388; }
+    }
+    @keyframes scanMove {
+      0%, 100% { transform: translateY(-48px); opacity: 0.35; }
+      50% { transform: translateY(310px); opacity: 0.85; }
+    }
+    @keyframes riseEmber {
+      0% { transform: translateY(58px); opacity: 0; }
+      25% { opacity: 0.85; }
+      75% { opacity: 0.55; }
+      100% { transform: translateY(-84px); opacity: 0; }
+    }
+    @keyframes floatMask {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-3.5px); }
+    }
+    @keyframes blinkDot {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+  ]]></style>
+
+  <!-- Clean Editorial Light Base -->
+  <rect x="0.5" y="0.5" width="899" height="299" rx="16" fill="#FAFAFA" />
+
+  <g clip-path="url(#cardClip)">
+    <rect x="0" y="0" width="900" height="300" fill="url(#dotGrid)" />
+
+    <!-- Animated Background Behind Mask -->
+    <g id="bg-motion">
+      <circle class="aura" cx="450" cy="150" r="158" fill="url(#crimsonAura)" />
+
+      <g stroke="#E4E4E7" stroke-width="1">
+        <path d="M 0 82 L 220 82 L 258 120 L 380 120" />
+        <path d="M 0 150 L 350 150" />
+        <path d="M 0 218 L 220 218 L 258 180 L 380 180" />
+        <path d="M 900 82 L 680 82 L 642 120 L 520 120" />
+        <path d="M 900 150 L 550 150" />
+        <path d="M 900 218 L 680 218 L 642 180 L 520 180" />
+      </g>
+
+      <g stroke-linecap="round">
+        <path class="trace-a" d="M 0 82 L 220 82 L 258 120 L 380 120" stroke="#BE123C" stroke-width="1.5" />
+        <path class="trace-b" d="M 0 150 L 350 150" stroke="#E11D48" stroke-width="1.2" stroke-opacity="0.55" />
+        <path class="trace-c" d="M 0 218 L 220 218 L 258 180 L 380 180" stroke="#BE123C" stroke-width="1.5" />
+        <path class="trace-a" d="M 900 82 L 680 82 L 642 120 L 520 120" stroke="#BE123C" stroke-width="1.5" />
+        <path class="trace-b" d="M 900 150 L 550 150" stroke="#E11D48" stroke-width="1.2" stroke-opacity="0.55" />
+        <path class="trace-c" d="M 900 218 L 680 218 L 642 180 L 520 180" stroke="#BE123C" stroke-width="1.5" />
+      </g>
+
+      <circle class="ripple-1" cx="450" cy="150" r="102" stroke="#BE123C" stroke-width="1" stroke-opacity="0.35" />
+      <circle class="ripple-2" cx="450" cy="150" r="102" stroke="#E11D48" stroke-width="0.9" stroke-opacity="0.28" />
+
+      <circle class="ring-cw" cx="450" cy="150" r="122" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3 9" />
+      <circle class="ring-ccw" cx="450" cy="150" r="106" stroke="#BE123C" stroke-width="1.4" stroke-opacity="0.52" stroke-dasharray="42 54 14 68 28 60" stroke-linecap="round" />
+      <circle class="ring-cw" cx="450" cy="150" r="90" stroke="#A1A1AA" stroke-width="0.8" stroke-dasharray="16 24" />
+
+      <g>
+        <circle class="ember e1" cx="378" cy="172" r="1.6" fill="#BE123C" />
+        <circle class="ember e2" cx="404" cy="196" r="1.2" fill="#18181B" fill-opacity="0.45" />
+        <circle class="ember e3" cx="426" cy="162" r="1.8" fill="#E11D48" />
+        <circle class="ember e4" cx="476" cy="186" r="1.5" fill="#BE123C" />
+        <circle class="ember e5" cx="502" cy="168" r="1.3" fill="#18181B" fill-opacity="0.4" />
+        <circle class="ember e6" cx="524" cy="192" r="1.7" fill="#E11D48" />
+        <rect class="ember e7" x="392" y="160" width="1.2" height="14" rx="0.6" fill="#BE123C" fill-opacity="0.4" />
+        <rect class="ember e8" x="510" y="156" width="1.2" height="16" rx="0.6" fill="#E11D48" fill-opacity="0.38" />
+      </g>
+
+      <rect class="scan-beam" x="0" y="0" width="900" height="44" fill="url(#scanGrad)" />
+    </g>
+
+    <!-- Centerpiece: Iconic V for Vendetta (Guy Fawkes) Mask -->
+    <g class="mask-float" filter="url(#maskShadow)">
+      <g transform="translate(450, 150) scale(1.03)">
+        <path d="M 0,-90 C 34,-90 60,-68 62,-32 C 64,-6 58,20 46,44 C 34,68 17,84 0,92 C -17,84 -34,68 -46,44 C -58,20 -64,-6 -62,-32 C -60,-68 -34,-90 0,-90 Z"
+              fill="url(#maskPorcelain)" stroke="#18181B" stroke-width="1.7" />
+
+        <path d="M -56,-34 C -54,-62 -32,-83 0,-84 C -24,-78 -44,-58 -48,-30 C -50,-8 -46,16 -36,38 C -26,58 -13,74 0,83 C -16,75 -31,60 -42,39 C -53,18 -58,-8 -56,-34 Z"
+              fill="#000000" fill-opacity="0.07" />
+        <path d="M 56,-34 C 54,-62 32,-83 0,-84 C 24,-78 44,-58 48,-30 C 50,-8 46,16 36,38 C 26,58 13,74 0,83 C 16,75 31,60 42,39 C 53,18 58,-8 56,-34 Z"
+              fill="#000000" fill-opacity="0.07" />
+
+        <ellipse cx="-34" cy="9" rx="14" ry="8.5" fill="url(#cheekBlush)" />
+        <ellipse cx="34" cy="9" rx="14" ry="8.5" fill="url(#cheekBlush)" />
+
+        <path d="M -8,-28 C -20,-37 -39,-38 -51,-24 C -39,-31 -22,-29 -9,-22 Z" fill="#09090B" />
+        <path d="M 8,-28 C 20,-37 39,-38 51,-24 C 39,-31 22,-29 9,-22 Z" fill="#09090B" />
+
+        <path d="M -45,-14 C -36,-22 -20,-21 -11,-12 C -21,-7 -36,-7 -45,-14 Z" fill="#09090B" />
+        <path d="M 45,-14 C 36,-22 20,-21 11,-12 C 21,-7 36,-7 45,-14 Z" fill="#09090B" />
+
+        <g stroke="#27272A" stroke-width="1.25" stroke-linecap="round" fill="none" stroke-opacity="0.65">
+          <path d="M -46,-17 C -36,-26 -19,-25 -10,-15" />
+          <path d="M 46,-17 C 36,-26 19,-25 10,-15" />
+          <path d="M -42,-8 C -33,-4 -21,-4 -14,-7" />
+          <path d="M 42,-8 C 33,-4 21,-4 14,-7" />
+          <path d="M -23,5 C -33,11 -41,21 -43,31" />
+          <path d="M 23,5 C 33,11 41,21 43,31" />
+        </g>
+
+        <g stroke="#3F3F46" stroke-width="1.3" stroke-linecap="round" fill="none" stroke-opacity="0.58">
+          <path d="M -6,-15 C -5,-2 -7,6 -11,11 C -7,14 -3,15 0,15" />
+          <path d="M 6,-15 C 5,-2 7,6 11,11 C 7,14 3,15 0,15" />
+        </g>
+        <path d="M -9,11 C -6,13.5 -3.5,12.5 -2.5,11" stroke="#18181B" stroke-width="1.3" stroke-linecap="round" fill="none" />
+        <path d="M 9,11 C 6,13.5 3.5,12.5 2.5,11" stroke="#18181B" stroke-width="1.3" stroke-linecap="round" fill="none" />
+
+        <path d="M -1,22 C -10,19 -24,25 -37,27.5 C -44,28.5 -50,24 -51,16 C -47,20.5 -41,22 -34,21 C -21,18 -10,15 -1,19 Z" fill="#09090B" />
+        <path d="M 1,22 C 10,19 24,25 37,27.5 C 44,28.5 50,24 51,16 C 47,20.5 41,22 34,21 C 21,18 10,15 1,19 Z" fill="#09090B" />
+
+        <path d="M -39,31 C -22,47 22,47 39,31 C 22,42.5 -22,42.5 -39,31 Z" fill="#09090B" />
+        <path d="M -13,46 C -4,49.5 4,49.5 13,46" stroke="#27272A" stroke-width="1.2" stroke-linecap="round" fill="none" stroke-opacity="0.65" />
+
+        <path d="M -3,50 L 3,50 L 0,58 Z" fill="#09090B" />
+        <path d="M -11,60 C -5,63 5,63 11,60 L 6.5,79 L 0,92 L -6.5,79 Z" fill="#09090B" />
+      </g>
+    </g>
+
+    <!-- Left Editorial Block -->
+    <g>
+      <circle class="status-dot" cx="40" cy="36" r="3.5" fill="#BE123C" />
+      <text x="52" y="40" class="mono" font-size="10.5" fill="#52525B" letter-spacing="1.4">ONLINE // BUILDING IN THE OPEN</text>
+
+      <text x="36" y="132" class="sans" font-size="33" font-weight="800" fill="#09090B" letter-spacing="2.2">V3NDETTAAA</text>
+      <rect x="36" y="146" width="44" height="2.5" rx="1.25" fill="#BE123C" />
+
+      <text x="36" y="175" class="mono" font-size="12.5" font-weight="500" fill="#27272A" letter-spacing="0.4">Backend · Systems · CyberSec</text>
+      <text x="36" y="197" class="sans" font-size="12.5" fill="#52525B">Small tools. Real-world problems.</text>
+
+      <text x="36" y="266" class="mono" font-size="10" fill="#71717A" letter-spacing="1.2">ARCH LINUX · HYPRLAND · OPEN SOURCE</text>
+    </g>
+
+    <!-- Right Editorial Block -->
+    <g text-anchor="end">
+      <text x="864" y="40" class="mono" font-size="10.5" fill="#71717A" letter-spacing="1.2">SYNCED · 2026-11-29</text>
+
+      <text x="864" y="114" class="mono" font-size="11" fill="#3F3F46" letter-spacing="1"><tspan fill="#BE123C" font-weight="700">01 </tspan>OFFLINE-FIRST APPS</text>
+      <text x="864" y="138" class="mono" font-size="11" fill="#3F3F46" letter-spacing="1"><tspan fill="#BE123C" font-weight="700">02 </tspan>NETWORK &amp; PRIVACY</text>
+      <text x="864" y="162" class="mono" font-size="11" fill="#3F3F46" letter-spacing="1"><tspan fill="#BE123C" font-weight="700">03 </tspan>DESKTOP &amp; ANDROID</text>
+
+      <rect x="692" y="182" width="172" height="26" rx="6" fill="#FFFFFF" stroke="#E4E4E7" stroke-width="1" />
+      <text x="778" y="199" text-anchor="middle" class="mono" font-size="10.5" fill="#18181B" letter-spacing="0.6"><tspan fill="#BE123C">★</tspan> 47 STARS · 14 REPOS</text>
+
+      <text x="864" y="266" class="mono" font-size="10" fill="#71717A" letter-spacing="1.5">"IDEAS ARE BULLETPROOF."</text>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="899" height="299" rx="16" stroke="#E4E4E7" stroke-width="1" />
+</svg>

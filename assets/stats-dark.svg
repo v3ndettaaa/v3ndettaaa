@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="442" height="176" viewBox="0 0 442 176" fill="none">
+  <style><![CDATA[
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .pulse { animation: blink 2.4s ease-in-out infinite; }
+    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+  ]]></style>
+  <rect x="0.5" y="0.5" width="441" height="175" rx="14" fill="#000000" stroke="#1F1F26" stroke-width="1" />
+  <text x="24" y="32" class="mono" font-size="10.5" font-weight="600" fill="#E11D48" letter-spacing="1.4">TELEMETRY // LIVE</text>
+  <circle class="pulse" cx="414" cy="28" r="3.5" fill="#E11D48" />
+
+  <!-- 2x2 Metric Grid -->
+  <g>
+    <rect x="24" y="48" width="190" height="44" rx="8" fill="#09090B" stroke="#18181B" stroke-width="1" />
+    <text x="36" y="66" class="mono" font-size="9.5" fill="#71717A" letter-spacing="0.8">TOTAL STARS</text>
+    <text x="36" y="84" class="sans" font-size="16" font-weight="700" fill="#FAFAFA">47</text>
+
+    <rect x="228" y="48" width="190" height="44" rx="8" fill="#09090B" stroke="#18181B" stroke-width="1" />
+    <text x="240" y="66" class="mono" font-size="9.5" fill="#71717A" letter-spacing="0.8">PUBLIC REPOS</text>
+    <text x="240" y="84" class="sans" font-size="16" font-weight="700" fill="#FAFAFA">14</text>
+
+    <rect x="24" y="100" width="190" height="44" rx="8" fill="#09090B" stroke="#18181B" stroke-width="1" />
+    <text x="36" y="118" class="mono" font-size="9.5" fill="#71717A" letter-spacing="0.8">FOLLOWERS</text>
+    <text x="36" y="136" class="sans" font-size="16" font-weight="700" fill="#FAFAFA">7</text>
+
+    <rect x="228" y="100" width="190" height="44" rx="8" fill="#09090B" stroke="#18181B" stroke-width="1" />
+    <text x="240" y="118" class="mono" font-size="9.5" fill="#71717A" letter-spacing="0.8">ACTIVE SINCE</text>
+    <text x="240" y="136" class="sans" font-size="16" font-weight="700" fill="#FAFAFA">2023</text>
+  </g>
+
+  <text x="24" y="162" class="mono" font-size="10" fill="#71717A">LATEST PUSH <tspan fill="#D4D4D8">veditor</tspan> · 2026-11-29</text>
+</svg>
