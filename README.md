@@ -21,7 +21,7 @@
 <!-- BENTO:END -->
 
 <details>
-<summary><code>repositories</code></summary>
+<summary><sub><code>+ more</code></sub></summary>
 <br />
 
 <!-- ARCHIVE:START -->
@@ -64,5 +64,5 @@
 </p>
 
 <p align="center">
-  <img alt="snake" src="https://raw.githubusercontent.com/v3ndettaaa/v3ndettaaa/snake-output/snake.svg" width="100%" />
+  <img alt="contributions" src="https://raw.githubusercontent.com/v3ndettaaa/v3ndettaaa/snake-output/snake.svg" width="100%" />
 </p>
