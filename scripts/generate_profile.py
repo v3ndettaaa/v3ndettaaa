@@ -22,21 +22,16 @@ README = ROOT / "README.md"
 EXCLUDED_FROM_BENTO = {USERNAME.lower(), f"{USERNAME.lower()}.github.io"}
 PINNED_FLAGSHIP = "veditor"
 
-CURATED_DESCRIPTIONS = {
-    "HaveAll": "A connectivity toolkit with a Telegram bot and an Android client — built for fast, reliable access.",
-    "GetRidOfThem": "A quieter Twitter / X timeline. Lightweight browser extension that filters unwanted posts cleanly.",
-    "Konkur-Helper": "Android study planner with calendars, daily tasks, and structured exam tracking built in Kotlin.",
-}
+MONO_FONT = "'Geist Mono', 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', ui-monospace, Menlo, Consolas, monospace"
 
 THEMES = {
     "dark": {
         "bg": "#000000",
-        "surface": "#09090B",
+        "stage": "#050507",
+        "surface": "#060608",
         "border": "#1F1F26",
         "inner_border": "#18181B",
-        "pill_bg": "#1F0810",
-        "pill_border": "#881337",
-        "pill_text": "#FB7185",
+        "chrome_dot": "#27272A",
         "accent": "#E11D48",
         "accent_soft": "#FB7185",
         "text": "#FAFAFA",
@@ -44,6 +39,8 @@ THEMES = {
         "muted": "#A1A1AA",
         "dim": "#71717A",
         "faint": "#52525B",
+        "rail": "#3F3F46",
+        "track": "#27272A",
         "dot": "#FFFFFF",
         "dot_op": "0.075",
         "trace_rail": "#1E1E24",
@@ -51,30 +48,33 @@ THEMES = {
         "ring_inner": "#3F3F46",
         "bar_bg": "#18181B",
         "lang_palette": ["#E11D48", "#F4F4F5", "#A1A1AA", "#71717A", "#52525B", "#3F3F46"],
-        "mask_stroke": "none",
-        "mask_stroke_w": "0",
-        "mask_halo": True,
-        "vignette": True,
+        "is_dark": True,
         "aura_mid": "#9F1239",
-        "aura_op0": "0.48",
-        "aura_op1": "0.20",
-        "scan_op": "0.10",
+        "aura_op0": "0.46",
+        "aura_op1": "0.18",
+        "scan_op": "0.09",
+        "sweep_op": "0.13",
         "shadow_color": "#000000",
-        "shadow_op": "0.88",
-        "cheek_op": "0.46",
+        "shadow_op": "0.92",
         "ember_sec": "#FFFFFF",
         "ember_sec_op": "0.7",
-        "mask_c1": "#E4E4E7",
-        "mask_c2": "#A1A1AA",
+        "porc_1": "#F2F0EC",
+        "porc_2": "#D4CFC7",
+        "porc_3": "#A6A097",
+        "rim_op": "0.34",
+        "gloss_op": "0.72",
+        "contour_op": "0.17",
+        "mask_outline": "#E11D48",
+        "mask_outline_w": "1.1",
+        "mask_outline_op": "0.35",
     },
     "light": {
         "bg": "#FAFAFA",
+        "stage": "#FFFFFF",
         "surface": "#FFFFFF",
         "border": "#E4E4E7",
         "inner_border": "#E4E4E7",
-        "pill_bg": "#FFF1F2",
-        "pill_border": "#FECDD3",
-        "pill_text": "#BE123C",
+        "chrome_dot": "#D4D4D8",
         "accent": "#BE123C",
         "accent_soft": "#E11D48",
         "text": "#09090B",
@@ -82,6 +82,8 @@ THEMES = {
         "muted": "#52525B",
         "dim": "#71717A",
         "faint": "#71717A",
+        "rail": "#D4D4D8",
+        "track": "#E4E4E7",
         "dot": "#09090B",
         "dot_op": "0.08",
         "trace_rail": "#E4E4E7",
@@ -89,21 +91,25 @@ THEMES = {
         "ring_inner": "#A1A1AA",
         "bar_bg": "#E4E4E7",
         "lang_palette": ["#BE123C", "#18181B", "#52525B", "#71717A", "#A1A1AA", "#D4D4D8"],
-        "mask_stroke": "#18181B",
-        "mask_stroke_w": "1.7",
-        "mask_halo": False,
-        "vignette": False,
+        "is_dark": False,
         "aura_mid": "#FDA4AF",
         "aura_op0": "0.22",
         "aura_op1": "0.14",
         "scan_op": "0.07",
+        "sweep_op": "0.09",
         "shadow_color": "#09090B",
         "shadow_op": "0.18",
-        "cheek_op": "0.34",
         "ember_sec": "#18181B",
         "ember_sec_op": "0.45",
-        "mask_c1": "#F4F4F5",
-        "mask_c2": "#D4D4D8",
+        "porc_1": "#F6F4F0",
+        "porc_2": "#DDD8D0",
+        "porc_3": "#C4BEB4",
+        "rim_op": "0.22",
+        "gloss_op": "0.85",
+        "contour_op": "0.15",
+        "mask_outline": "#18181B",
+        "mask_outline_w": "1.4",
+        "mask_outline_op": "0.7",
     },
 }
 
@@ -138,7 +144,7 @@ def fmt_month_year(iso_str: str | None) -> str:
 def wrap_lines(text: str, width: int, max_lines: int = 2) -> list[str]:
     clean = " ".join((text or "").split())
     if not clean:
-        return ["Explore source code and documentation on GitHub."]
+        return [""]
     lines = textwrap.wrap(clean, width=width)
     if len(lines) > max_lines:
         trimmed = lines[max_lines - 1]
@@ -148,29 +154,20 @@ def wrap_lines(text: str, width: int, max_lines: int = 2) -> list[str]:
     return lines
 
 
-def get_description(repo: dict) -> str:
-    name = repo["name"]
-    if name in CURATED_DESCRIPTIONS:
-        return CURATED_DESCRIPTIONS[name]
-    desc = (repo.get("description") or "").strip()
-    return desc if desc else "Open-source project — explore source code and releases on GitHub."
-
-
 def render_hero(theme_name: str, stats: dict) -> str:
     t = THEMES[theme_name]
-    synced = stats["synced_date"]
     stars = stats["total_stars"]
     repos = stats["public_repos"]
 
     vignette_def = (
         """    <radialGradient id="vignette" cx="50%" cy="50%" r="58%">
       <stop offset="0%" stop-color="#000000" stop-opacity="0" />
-      <stop offset="100%" stop-color="#000000" stop-opacity="0.78" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="0.82" />
     </radialGradient>"""
-        if t["vignette"]
+        if t["is_dark"]
         else ""
     )
-    vignette_rect = '<rect x="0" y="0" width="900" height="300" fill="url(#vignette)" />' if t["vignette"] else ""
+    vignette_rect = '<rect x="0" y="0" width="900" height="300" fill="url(#vignette)" />' if t["is_dark"] else ""
     glow_filter = (
         """    <filter id="softGlow" x="-50%" y="-50%" width="200%" height="200%">
       <feGaussianBlur stdDeviation="2.2" result="blur" />
@@ -179,25 +176,24 @@ def render_hero(theme_name: str, stats: dict) -> str:
         <feMergeNode in="SourceGraphic" />
       </feMerge>
     </filter>"""
-        if t["mask_halo"]
+        if t["is_dark"]
         else ""
     )
-    trace_filter_attr = ' filter="url(#softGlow)"' if t["mask_halo"] else ""
-    halo_path = (
-        '<path d="M 0,-91 C 35,-91 61,-69 63,-32 C 65,-6 59,21 47,45 C 35,69 17,85 0,93 C -17,85 -35,69 -47,45 C -59,21 -65,-6 -63,-32 C -61,-69 -35,-91 0,-91 Z" fill="none" stroke="#E11D48" stroke-width="1.6" stroke-opacity="0.45" />'
-        if t["mask_halo"]
-        else ""
-    )
+    trace_filter_attr = ' filter="url(#softGlow)"' if t["is_dark"] else ""
     extra_shadow = (
-        '<feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#E11D48" flood-opacity="0.22" />'
-        if t["mask_halo"]
+        '<feDropShadow dx="0" dy="0" stdDeviation="6" flood-color="#E11D48" flood-opacity="0.20" />'
+        if t["is_dark"]
         else ""
     )
+    slash_color = "#3F3F46" if t["is_dark"] else "#D4D4D8"
 
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="300" viewBox="0 0 900 300" fill="none">
   <defs>
     <clipPath id="cardClip">
       <rect x="0.5" y="0.5" width="899" height="299" rx="16" />
+    </clipPath>
+    <clipPath id="maskClip">
+      <path d="M 0,-100 C 28,-100 52,-95 62,-82 C 70,-68 71,-42 74,-12 C 76,14 68,42 54,67 C 39,90 18,104 0,105 C -18,104 -39,90 -54,67 C -68,42 -76,14 -74,-12 C -71,-42 -70,-68 -62,-82 C -52,-95 -28,-100 0,-100 Z" />
     </clipPath>
     <pattern id="dotGrid" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="12" cy="12" r="0.9" fill="{t['dot']}" fill-opacity="{t['dot_op']}" />
@@ -213,25 +209,29 @@ def render_hero(theme_name: str, stats: dict) -> str:
       <stop offset="50%" stop-color="{t['accent']}" stop-opacity="{t['scan_op']}" />
       <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0" />
     </linearGradient>
-    <radialGradient id="maskPorcelain" cx="50%" cy="38%" r="64%">
+    <radialGradient id="porcelainBase" cx="50%" cy="32%" r="68%">
       <stop offset="0%" stop-color="#FFFFFF" />
-      <stop offset="70%" stop-color="{t['mask_c1']}" />
-      <stop offset="100%" stop-color="{t['mask_c2']}" />
+      <stop offset="56%" stop-color="{t['porc_1']}" />
+      <stop offset="86%" stop-color="{t['porc_2']}" />
+      <stop offset="100%" stop-color="{t['porc_3']}" />
     </radialGradient>
-    <radialGradient id="cheekBlush" cx="50%" cy="50%" r="50%">
-      <stop offset="0%" stop-color="#E11D48" stop-opacity="{t['cheek_op']}" />
-      <stop offset="100%" stop-color="#E11D48" stop-opacity="0" />
+    <radialGradient id="maskRimShadow" cx="50%" cy="46%" r="55%">
+      <stop offset="68%" stop-color="#000000" stop-opacity="0" />
+      <stop offset="100%" stop-color="#000000" stop-opacity="{t['rim_op']}" />
+    </radialGradient>
+    <radialGradient id="cheekGloss" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="{t['gloss_op']}" />
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0" />
     </radialGradient>
     <filter id="maskShadow" x="-25%" y="-25%" width="150%" height="150%">
-      <feDropShadow dx="0" dy="8" stdDeviation="13" flood-color="{t['shadow_color']}" flood-opacity="{t['shadow_op']}" />
+      <feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="{t['shadow_color']}" flood-opacity="{t['shadow_op']}" />
       {extra_shadow}
     </filter>
 {glow_filter}
   </defs>
 
   <style><![CDATA[
-    .sans {{ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
+    .mono {{ font-family: {MONO_FONT}; }}
     .aura {{ transform-box: fill-box; transform-origin: center; animation: auraPulse 6s ease-in-out infinite; }}
     .ring-cw {{ transform-box: fill-box; transform-origin: center; animation: spinCW 44s linear infinite; }}
     .ring-ccw {{ transform-box: fill-box; transform-origin: center; animation: spinCCW 26s linear infinite; }}
@@ -250,7 +250,6 @@ def render_hero(theme_name: str, stats: dict) -> str:
     .e7 {{ animation-duration: 7.0s; animation-delay: 3.8s; }}
     .e8 {{ animation-duration: 6.3s; animation-delay: 2.6s; }}
     .mask-float {{ animation: floatMask 6s ease-in-out infinite; }}
-    .status-dot {{ animation: blinkDot 2.2s ease-in-out infinite; }}
     @keyframes auraPulse {{ 0%, 100% {{ transform: scale(0.92); opacity: 0.72; }} 50% {{ transform: scale(1.10); opacity: 1; }} }}
     @keyframes spinCW {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
     @keyframes spinCCW {{ from {{ transform: rotate(360deg); }} to {{ transform: rotate(0deg); }} }}
@@ -260,7 +259,6 @@ def render_hero(theme_name: str, stats: dict) -> str:
     @keyframes scanMove {{ 0%, 100% {{ transform: translateY(-48px); opacity: 0.3; }} 50% {{ transform: translateY(310px); opacity: 0.9; }} }}
     @keyframes riseEmber {{ 0% {{ transform: translateY(58px); opacity: 0; }} 25% {{ opacity: 0.85; }} 75% {{ opacity: 0.55; }} 100% {{ transform: translateY(-84px); opacity: 0; }} }}
     @keyframes floatMask {{ 0%, 100% {{ transform: translateY(0px); }} 50% {{ transform: translateY(-3.5px); }} }}
-    @keyframes blinkDot {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.3; }} }}
   ]]></style>
 
   <rect x="0.5" y="0.5" width="899" height="299" rx="16" fill="{t['bg']}" />
@@ -270,8 +268,7 @@ def render_hero(theme_name: str, stats: dict) -> str:
     {vignette_rect}
 
     <g id="bg-motion">
-      <circle class="aura" cx="450" cy="150" r="158" fill="url(#crimsonAura)" />
-
+      <circle class="aura" cx="450" cy="150" r="160" fill="url(#crimsonAura)" />
       <g stroke="{t['trace_rail']}" stroke-width="1">
         <path d="M 0 82 L 220 82 L 258 120 L 380 120" />
         <path d="M 0 150 L 350 150" />
@@ -280,7 +277,6 @@ def render_hero(theme_name: str, stats: dict) -> str:
         <path d="M 900 150 L 550 150" />
         <path d="M 900 218 L 680 218 L 642 180 L 520 180" />
       </g>
-
       <g stroke-linecap="round"{trace_filter_attr}>
         <path class="trace-a" d="M 0 82 L 220 82 L 258 120 L 380 120" stroke="{t['accent']}" stroke-width="1.5" />
         <path class="trace-b" d="M 0 150 L 350 150" stroke="{t['accent_soft']}" stroke-width="1.2" stroke-opacity="0.65" />
@@ -289,87 +285,85 @@ def render_hero(theme_name: str, stats: dict) -> str:
         <path class="trace-b" d="M 900 150 L 550 150" stroke="{t['accent_soft']}" stroke-width="1.2" stroke-opacity="0.65" />
         <path class="trace-c" d="M 900 218 L 680 218 L 642 180 L 520 180" stroke="{t['accent']}" stroke-width="1.5" />
       </g>
-
-      <circle class="ripple-1" cx="450" cy="150" r="102" stroke="{t['accent']}" stroke-width="1" stroke-opacity="0.4" />
-      <circle class="ripple-2" cx="450" cy="150" r="102" stroke="{t['accent_soft']}" stroke-width="0.9" stroke-opacity="0.32" />
-
-      <circle class="ring-cw" cx="450" cy="150" r="122" stroke="{t['ring_outer']}" stroke-width="1" stroke-dasharray="3 9" />
-      <circle class="ring-ccw" cx="450" cy="150" r="106" stroke="{t['accent']}" stroke-width="1.4" stroke-opacity="0.56" stroke-dasharray="42 54 14 68 28 60" stroke-linecap="round" />
-      <circle class="ring-cw" cx="450" cy="150" r="90" stroke="{t['ring_inner']}" stroke-width="0.8" stroke-dasharray="16 24" />
-
+      <circle class="ripple-1" cx="450" cy="150" r="106" stroke="{t['accent']}" stroke-width="1" stroke-opacity="0.4" />
+      <circle class="ripple-2" cx="450" cy="150" r="106" stroke="{t['accent_soft']}" stroke-width="0.9" stroke-opacity="0.32" />
+      <circle class="ring-cw" cx="450" cy="150" r="126" stroke="{t['ring_outer']}" stroke-width="1" stroke-dasharray="3 9" />
+      <circle class="ring-ccw" cx="450" cy="150" r="110" stroke="{t['accent']}" stroke-width="1.4" stroke-opacity="0.56" stroke-dasharray="42 54 14 68 28 60" stroke-linecap="round" />
+      <circle class="ring-cw" cx="450" cy="150" r="94" stroke="{t['ring_inner']}" stroke-width="0.8" stroke-dasharray="16 24" />
       <g>
-        <circle class="ember e1" cx="378" cy="172" r="1.6" fill="{t['accent_soft']}" />
-        <circle class="ember e2" cx="404" cy="196" r="1.2" fill="{t['ember_sec']}" fill-opacity="{t['ember_sec_op']}" />
-        <circle class="ember e3" cx="426" cy="162" r="1.8" fill="{t['accent']}" />
-        <circle class="ember e4" cx="476" cy="186" r="1.5" fill="{t['accent_soft']}" />
-        <circle class="ember e5" cx="502" cy="168" r="1.3" fill="{t['ember_sec']}" fill-opacity="{t['ember_sec_op']}" />
-        <circle class="ember e6" cx="524" cy="192" r="1.7" fill="{t['accent']}" />
-        <rect class="ember e7" x="392" y="160" width="1.2" height="14" rx="0.6" fill="{t['accent']}" fill-opacity="0.5" />
-        <rect class="ember e8" x="510" y="156" width="1.2" height="16" rx="0.6" fill="{t['accent_soft']}" fill-opacity="0.45" />
+        <circle class="ember e1" cx="372" cy="172" r="1.6" fill="{t['accent_soft']}" />
+        <circle class="ember e2" cx="400" cy="196" r="1.2" fill="{t['ember_sec']}" fill-opacity="{t['ember_sec_op']}" />
+        <circle class="ember e3" cx="424" cy="162" r="1.8" fill="{t['accent']}" />
+        <circle class="ember e4" cx="478" cy="186" r="1.5" fill="{t['accent_soft']}" />
+        <circle class="ember e5" cx="504" cy="168" r="1.3" fill="{t['ember_sec']}" fill-opacity="{t['ember_sec_op']}" />
+        <circle class="ember e6" cx="528" cy="192" r="1.7" fill="{t['accent']}" />
+        <rect class="ember e7" x="388" y="160" width="1.2" height="14" rx="0.6" fill="{t['accent']}" fill-opacity="0.5" />
+        <rect class="ember e8" x="514" y="156" width="1.2" height="16" rx="0.6" fill="{t['accent_soft']}" fill-opacity="0.45" />
       </g>
-
       <rect class="scan-beam" x="0" y="0" width="900" height="44" fill="url(#scanGrad)" />
     </g>
 
     <g class="mask-float" filter="url(#maskShadow)">
-      <g transform="translate(450, 150) scale(1.03)">
-        {halo_path}
-        <path d="M 0,-90 C 34,-90 60,-68 62,-32 C 64,-6 58,20 46,44 C 34,68 17,84 0,92 C -17,84 -34,68 -46,44 C -58,20 -64,-6 -62,-32 C -60,-68 -34,-90 0,-90 Z" fill="url(#maskPorcelain)" stroke="{t['mask_stroke']}" stroke-width="{t['mask_stroke_w']}" />
-        <path d="M -56,-34 C -54,-62 -32,-83 0,-84 C -24,-78 -44,-58 -48,-30 C -50,-8 -46,16 -36,38 C -26,58 -13,74 0,83 C -16,75 -31,60 -42,39 C -53,18 -58,-8 -56,-34 Z" fill="#000000" fill-opacity="0.08" />
-        <path d="M 56,-34 C 54,-62 32,-83 0,-84 C 24,-78 44,-58 48,-30 C 50,-8 46,16 36,38 C 26,58 13,74 0,83 C 16,75 31,60 42,39 C 53,18 58,-8 56,-34 Z" fill="#000000" fill-opacity="0.08" />
-        <ellipse cx="-34" cy="9" rx="14" ry="8.5" fill="url(#cheekBlush)" />
-        <ellipse cx="34" cy="9" rx="14" ry="8.5" fill="url(#cheekBlush)" />
-        <path d="M -8,-28 C -20,-37 -39,-38 -51,-24 C -39,-31 -22,-29 -9,-22 Z" fill="#09090B" />
-        <path d="M 8,-28 C 20,-37 39,-38 51,-24 C 39,-31 22,-29 9,-22 Z" fill="#09090B" />
-        <path d="M -45,-14 C -36,-22 -20,-21 -11,-12 C -21,-7 -36,-7 -45,-14 Z" fill="#09090B" />
-        <path d="M 45,-14 C 36,-22 20,-21 11,-12 C 21,-7 36,-7 45,-14 Z" fill="#09090B" />
-        <g stroke="#27272A" stroke-width="1.25" stroke-linecap="round" fill="none" stroke-opacity="0.65">
-          <path d="M -46,-17 C -36,-26 -19,-25 -10,-15" />
-          <path d="M 46,-17 C 36,-26 19,-25 10,-15" />
-          <path d="M -42,-8 C -33,-4 -21,-4 -14,-7" />
-          <path d="M 42,-8 C 33,-4 21,-4 14,-7" />
-          <path d="M -23,5 C -33,11 -41,21 -43,31" />
-          <path d="M 23,5 C 33,11 41,21 43,31" />
+      <g transform="translate(450, 150) scale(1.0)">
+        <g clip-path="url(#maskClip)">
+          <path d="M 0,-100 C 28,-100 52,-95 62,-82 C 70,-68 71,-42 74,-12 C 76,14 68,42 54,67 C 39,90 18,104 0,105 C -18,104 -39,90 -54,67 C -68,42 -76,14 -74,-12 C -71,-42 -70,-68 -62,-82 C -52,-95 -28,-100 0,-100 Z" fill="url(#porcelainBase)" />
+          <rect x="-80" y="-110" width="160" height="220" fill="url(#maskRimShadow)" />
+          <ellipse cx="0" cy="-78" rx="34" ry="12" fill="url(#cheekGloss)" />
+          <ellipse cx="-44" cy="10" rx="20" ry="13" fill="url(#cheekGloss)" />
+          <ellipse cx="44" cy="10" rx="20" ry="13" fill="url(#cheekGloss)" />
+          <ellipse cx="0" cy="52" rx="19" ry="5" fill="#FFFFFF" fill-opacity="0.6" />
+          <path d="M -60,-34 C -48,-50 -24,-49 -10,-32 C -24,-38 -46,-39 -58,-27 Z" fill="#000000" fill-opacity="0.10" />
+          <path d="M 60,-34 C 48,-50 24,-49 10,-32 C 24,-38 46,-39 58,-27 Z" fill="#000000" fill-opacity="0.10" />
+          <path d="M -66,-9 C -56,-1 -39,-1 -18,-4" stroke="#000000" stroke-opacity="0.15" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          <path d="M 66,-9 C 56,-1 39,-1 18,-4" stroke="#000000" stroke-opacity="0.15" stroke-width="1.6" stroke-linecap="round" fill="none" />
+          <path d="M -17,15 C -33,22 -49,26 -62,19" stroke="#000000" stroke-opacity="{t['contour_op']}" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          <path d="M 17,15 C 33,22 49,26 62,19" stroke="#000000" stroke-opacity="{t['contour_op']}" stroke-width="2.2" stroke-linecap="round" fill="none" />
+          <path d="M -54,48 C -36,61 36,61 54,48" stroke="#000000" stroke-opacity="0.12" stroke-width="1.5" stroke-linecap="round" fill="none" />
+          <path d="M -9,-32 C -11,-12 -14,2 -19,12 C -14,15 -9,14 -8,8 C -7,-6 -6,-20 -7,-32 Z" fill="#000000" fill-opacity="0.10" />
+          <path d="M 9,-32 C 11,-12 14,2 19,12 C 14,15 9,14 8,8 C 7,-6 6,-20 7,-32 Z" fill="#000000" fill-opacity="0.10" />
+          <path d="M -3.5,-28 C -2,-8 -3,5 0,14 C 3,5 2,-8 3.5,-28 Z" fill="#FFFFFF" fill-opacity="0.74" />
+          <path d="M -16,13 C -11,21 11,21 16,13 C 9,18 -9,18 -16,13 Z" fill="#000000" fill-opacity="0.21" />
+          <path d="M -13,13.5 C -10,16 -7,15.5 -5.5,14" stroke="#000000" stroke-opacity="0.29" stroke-width="1.4" stroke-linecap="round" fill="none" />
+          <path d="M 13,13.5 C 10,16 7,15.5 5.5,14" stroke="#000000" stroke-opacity="0.29" stroke-width="1.4" stroke-linecap="round" fill="none" />
+          <path d="M -22,57 C -10,61.5 10,61.5 22,57 C 10,59 -10,59 -22,57 Z" fill="#000000" fill-opacity="0.18" />
+          <path d="M -8,-38 L -8,-48 C -22,-63 -46,-68 -61,-49 C -63,-45 -64,-40 -63,-36 C -59,-45 -47,-55 -30,-52 C -20,-50 -13,-44 -8,-38 Z" fill="#120C09" />
+          <path d="M 8,-38 L 8,-48 C 22,-63 46,-68 61,-49 C 63,-45 64,-40 63,-36 C 59,-45 47,-55 30,-52 C 20,-50 13,-44 8,-38 Z" fill="#120C09" />
+          <path d="M -12,-44 C -24,-56 -44,-59 -56,-46" stroke="#6B4A34" stroke-width="1.25" stroke-opacity="0.6" stroke-linecap="round" fill="none" />
+          <path d="M 12,-44 C 24,-56 44,-59 56,-46" stroke="#6B4A34" stroke-width="1.25" stroke-opacity="0.6" stroke-linecap="round" fill="none" />
+          <path d="M -48,-11 C -43,-22 -24,-23 -15,-13 C -23,-9 -39,-8 -48,-11 Z" fill="#050507" />
+          <path d="M 48,-11 C 43,-22 24,-23 15,-13 C 23,-9 39,-8 48,-11 Z" fill="#050507" />
+          <path d="M -50,-12 C -44,-24 -23,-25 -14,-14" stroke="#000000" stroke-opacity="0.23" stroke-width="1.15" stroke-linecap="round" fill="none" />
+          <path d="M 50,-12 C 44,-24 23,-25 14,-14" stroke="#000000" stroke-opacity="0.23" stroke-width="1.15" stroke-linecap="round" fill="none" />
+          <path d="M -1,24 C -7,28 -14,38 -23,41 C -36,44 -50,35 -58,18 L -53,18 C -46,31 -35,36 -25,33 C -17,30 -11,22 -3,19 Z" fill="#120C09" />
+          <path d="M 1,24 C 7,28 14,38 23,41 C 36,44 50,35 58,18 L 53,18 C 46,31 35,36 25,33 C 17,30 11,22 3,19 Z" fill="#120C09" />
+          <path d="M -8,26 C -16,35 -31,40 -46,32" stroke="#6B4A34" stroke-width="1.15" stroke-opacity="0.55" stroke-linecap="round" fill="none" />
+          <path d="M 8,26 C 16,35 31,40 46,32" stroke="#6B4A34" stroke-width="1.15" stroke-opacity="0.55" stroke-linecap="round" fill="none" />
+          <path d="M -19,44.5 C -8,45.5 8,45.5 19,44.5 C 8,47 -8,47 -19,44.5 Z" fill="#050507" />
+          <path d="M -10.5,59 C -4,60.5 4,60.5 10.5,59 L 6.5,95 C 4,101 -4,101 -6.5,95 Z" fill="#120C09" />
+          <path d="M -2.2,62 L -1.2,96 M 2.2,62 L 1.2,96" stroke="#6B4A34" stroke-width="1.1" stroke-opacity="0.5" stroke-linecap="round" fill="none" />
         </g>
-        <g stroke="#3F3F46" stroke-width="1.3" stroke-linecap="round" fill="none" stroke-opacity="0.58">
-          <path d="M -6,-15 C -5,-2 -7,6 -11,11 C -7,14 -3,15 0,15" />
-          <path d="M 6,-15 C 5,-2 7,6 11,11 C 7,14 3,15 0,15" />
-        </g>
-        <path d="M -9,11 C -6,13.5 -3.5,12.5 -2.5,11" stroke="#18181B" stroke-width="1.3" stroke-linecap="round" fill="none" />
-        <path d="M 9,11 C 6,13.5 3.5,12.5 2.5,11" stroke="#18181B" stroke-width="1.3" stroke-linecap="round" fill="none" />
-        <path d="M -1,22 C -10,19 -24,25 -37,27.5 C -44,28.5 -50,24 -51,16 C -47,20.5 -41,22 -34,21 C -21,18 -10,15 -1,19 Z" fill="#09090B" />
-        <path d="M 1,22 C 10,19 24,25 37,27.5 C 44,28.5 50,24 51,16 C 47,20.5 41,22 34,21 C 21,18 10,15 1,19 Z" fill="#09090B" />
-        <path d="M -39,31 C -22,47 22,47 39,31 C 22,42.5 -22,42.5 -39,31 Z" fill="#09090B" />
-        <path d="M -13,46 C -4,49.5 4,49.5 13,46" stroke="#27272A" stroke-width="1.2" stroke-linecap="round" fill="none" stroke-opacity="0.65" />
-        <path d="M -3,50 L 3,50 L 0,58 Z" fill="#09090B" />
-        <path d="M -11,60 C -5,63 5,63 11,60 L 6.5,79 L 0,92 L -6.5,79 Z" fill="#09090B" />
+        <path d="M 0,-100 C 28,-100 52,-95 62,-82 C 70,-68 71,-42 74,-12 C 76,14 68,42 54,67 C 39,90 18,104 0,105 C -18,104 -39,90 -54,67 C -68,42 -76,14 -74,-12 C -71,-42 -70,-68 -62,-82 C -52,-95 -28,-100 0,-100 Z" fill="none" stroke="{t['mask_outline']}" stroke-width="{t['mask_outline_w']}" stroke-opacity="{t['mask_outline_op']}" />
       </g>
     </g>
 
-    <g>
-      <circle class="status-dot" cx="40" cy="36" r="3.5" fill="{t['accent']}" />
-      <text x="52" y="40" class="mono" font-size="10.5" fill="{t['muted']}" letter-spacing="1.4">ONLINE // BUILDING IN THE OPEN</text>
-
-      <text x="36" y="132" class="sans" font-size="33" font-weight="800" fill="{t['text']}" letter-spacing="2.2">V3NDETTAAA</text>
-      <rect x="36" y="146" width="44" height="2.5" rx="1.25" fill="{t['accent']}" />
-
-      <text x="36" y="175" class="mono" font-size="12.5" font-weight="500" fill="{t['text_sub']}" letter-spacing="0.4">Backend · Systems · CyberSec</text>
-      <text x="36" y="197" class="sans" font-size="12.5" fill="{t['dim']}">Small tools. Real-world problems.</text>
-
-      <text x="36" y="266" class="mono" font-size="10" fill="{t['faint']}" letter-spacing="1.2">ARCH LINUX · HYPRLAND · OPEN SOURCE</text>
+    <g transform="translate(38, 128)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+      <path d="M 0,0 L 7.5,22 L 15,0" stroke="{t['accent']}" />
+      <path d="M 24,0 L 38,0 L 38,11 L 27,11 M 38,11 L 38,22 L 24,22" stroke="{t['text']}" />
+      <path d="M 48,22 L 48,0 L 63,22 L 63,0" stroke="{t['text']}" />
+      <path d="M 73,0 L 82,0 C 86.5,0 88,4 88,11 C 88,18 86.5,22 82,22 L 73,22 Z" stroke="{t['text']}" />
+      <path d="M 111,0 L 98,0 L 98,22 L 111,22 M 98,11 L 108,11" stroke="{t['text']}" />
+      <path d="M 120,0 L 135,0 M 127.5,0 L 127.5,22" stroke="{t['text']}" />
+      <path d="M 143,0 L 158,0 M 150.5,0 L 150.5,22" stroke="{t['text']}" />
+      <path d="M 166,22 L 173.5,0 L 181,22 M 169,15 L 178,15" stroke="{t['text']}" />
+      <path d="M 190,22 L 197.5,0 L 205,22 M 193,15 L 202,15" stroke="{t['text']}" />
+      <path d="M 214,22 L 221.5,0 L 229,22 M 217,15 L 226,15" stroke="{t['text']}" />
     </g>
+    <rect x="38" y="164" width="38" height="2" rx="1" fill="{t['accent']}" />
+    <text x="38" y="185" class="mono" font-size="11.5" fill="{t['muted']}" letter-spacing="1.2">backend · systems · security</text>
 
-    <g text-anchor="end">
-      <text x="864" y="40" class="mono" font-size="10.5" fill="{t['dim']}" letter-spacing="1.2">SYNCED · {esc(synced)}</text>
-
-      <text x="864" y="114" class="mono" font-size="11" fill="{t['muted']}" letter-spacing="1"><tspan fill="{t['accent']}" font-weight="700">01 </tspan>OFFLINE-FIRST APPS</text>
-      <text x="864" y="138" class="mono" font-size="11" fill="{t['muted']}" letter-spacing="1"><tspan fill="{t['accent']}" font-weight="700">02 </tspan>NETWORK &amp; PRIVACY</text>
-      <text x="864" y="162" class="mono" font-size="11" fill="{t['muted']}" letter-spacing="1"><tspan fill="{t['accent']}" font-weight="700">03 </tspan>DESKTOP &amp; ANDROID</text>
-
-      <rect x="692" y="182" width="172" height="26" rx="6" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1" />
-      <text x="778" y="199" text-anchor="middle" class="mono" font-size="10.5" fill="{t['text_sub']}" letter-spacing="0.6"><tspan fill="{t['accent']}">★</tspan> {stars} STARS · {repos} REPOS</text>
-
-      <text x="864" y="266" class="mono" font-size="10" fill="{t['faint']}" letter-spacing="1.5">"IDEAS ARE BULLETPROOF."</text>
+    <g text-anchor="end" class="mono">
+      <text x="862" y="146" font-size="11.5" fill="{t['text_sub']}" letter-spacing="1"><tspan fill="{t['accent']}">★</tspan> {stars}   <tspan fill="{slash_color}">/</tspan>   {repos} repos</text>
+      <text x="862" y="170" font-size="10.5" fill="{t['dim']}" letter-spacing="1.2">arch · hyprland</text>
     </g>
   </g>
 
@@ -378,40 +372,241 @@ def render_hero(theme_name: str, stats: dict) -> str:
 """
 
 
+def ascii_scene_for_repo(repo: dict, t: dict) -> list[str]:
+    """Return 5 lines of SVG-safe animated ASCII art tailored to the repository."""
+    name = repo["name"].lower()
+    desc = (repo.get("description") or "").lower()
+    blob = f"{name} {desc}"
+
+    a = t["accent"]
+    asoft = t["accent_soft"]
+    txt = t["text"]
+    sub = t["text_sub"]
+    mut = t["muted"]
+    dim = t["dim"]
+    fnt = t["faint"]
+    rail = t["rail"]
+    trk = t["track"]
+
+    if "vmd" in name or "markdown" in blob:
+        return [
+            f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">┌─ source.md ───────┬─ preview ───────────┐</text>',
+            f'<text x="32" y="80" class="art" fill="{mut}" xml:space="preserve">│ <tspan fill="{a}">#</tspan> <tspan fill="{txt}">notes</tspan>           │ <tspan class="p1" fill="{txt}">▓▓▓▓▓▓▓▓▓</tspan>           │</text>',
+            f'<text x="32" y="96" class="art" fill="{dim}" xml:space="preserve">│ <tspan fill="{asoft}">&gt;</tspan> rtl · offline   │ <tspan fill="{a}">┃</tspan> <tspan class="p2" fill="{mut}">▒▒▒▒▒▒▒▒▒▒▒▒</tspan>      │</text>',
+            f'<text x="32" y="112" class="art" fill="{dim}" xml:space="preserve">│ - split mode<tspan class="blink" fill="{a}">█</tspan>     │ <tspan fill="{a}">•</tspan> <tspan class="p3" fill="{dim}">░░░░░░░░░</tspan>         │</text>',
+            f'<text x="32" y="128" class="art" fill="{fnt}" xml:space="preserve">└───────────────────┴─────────────────────┘</text>',
+        ]
+
+    if any(k in blob for k in ("haveall", "net", "scanner", "prox", "vpn", "dns", "server", "tunnel")):
+        return [
+            f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">            <tspan class="p3" fill="{fnt}">╭───────╮</tspan>            <tspan fill="{dim}">[node]</tspan></text>',
+            f'<text x="32" y="80" class="art" fill="{dim}" xml:space="preserve">       <tspan class="p3" fill="{dim}">((</tspan>  <tspan class="p2" fill="{asoft}">╭─┴─╮</tspan>   <tspan class="p3" fill="{dim}">))</tspan>   <tspan class="p1" fill="{a}">───►</tspan>  <tspan fill="{sub}">relay</tspan></text>',
+            f'<text x="32" y="96" class="art" fill="{mut}" xml:space="preserve">      <tspan class="p3" fill="{dim}">(((</tspan>  <tspan class="p2" fill="{a}">│</tspan> <tspan class="p1" fill="{txt}">●</tspan> <tspan class="p2" fill="{a}">│</tspan>  <tspan class="p3" fill="{dim}">)))</tspan>  <tspan class="p2" fill="{asoft}">◄───</tspan>  <tspan fill="{mut}">client</tspan></text>',
+            f'<text x="32" y="112" class="art" fill="{dim}" xml:space="preserve">       <tspan class="p3" fill="{dim}">((</tspan>  <tspan class="p2" fill="{asoft}">╰─┬─╯</tspan>   <tspan class="p3" fill="{dim}">))</tspan>   <tspan class="p3" fill="{fnt}">────</tspan>  <tspan fill="{dim}">sync</tspan></text>',
+            f'<text x="32" y="128" class="art" fill="{fnt}" xml:space="preserve">            <tspan class="p3" fill="{fnt}">╰───────╯</tspan>            <tspan class="p1" fill="{a}">●</tspan> <tspan fill="{fnt}">up</tspan></text>',
+        ]
+
+    if any(k in blob for k in ("rid", "filter", "mental", "block", "clean")):
+        return [
+            f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">  <tspan class="fade" fill="{fnt}">░#@%$!*</tspan>  <tspan fill="{rail}">╲</tspan>   <tspan class="p1" fill="{a}">┃</tspan>   <tspan fill="{dim}">clean feed</tspan></text>',
+            f'<text x="32" y="80" class="art" fill="{dim}" xml:space="preserve">  <tspan class="fade" fill="{dim}">▒noise!&amp;</tspan>  <tspan class="p1" fill="{a}">──►</tspan> <tspan class="p1" fill="{a}">┃</tspan> <tspan class="p2" fill="{txt}">───────────</tspan></text>',
+            f'<text x="32" y="96" class="art" fill="{fnt}" xml:space="preserve">  <tspan class="fade" fill="{fnt}">▓spam?#@</tspan>  <tspan class="p2" fill="{asoft}">──►</tspan> <tspan class="p1" fill="{a}">┃</tspan> <tspan fill="{sub}">───────────</tspan></text>',
+            f'<text x="32" y="112" class="art" fill="{fnt}" xml:space="preserve">  <tspan class="fade" fill="{rail}">░bot*!%$</tspan>  <tspan fill="{rail}">╱</tspan>   <tspan class="p1" fill="{a}">┃</tspan>   <tspan fill="{fnt}">filtered ✓</tspan></text>',
+            f'<text x="32" y="128" class="art" fill="{rail}" xml:space="preserve">  [raw]        [shield]    [quiet]</text>',
+        ]
+
+    if any(k in blob for k in ("konkur", "planner", "study", "education", "task", "todo", "vanta")):
+        return [
+            f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">┌─ plan ──────────────────────────────┐</text>',
+            f'<text x="32" y="80" class="art" fill="{mut}" xml:space="preserve">│ <tspan fill="{a}">[✓]</tspan> math     <tspan class="p1" fill="{txt}">████████████</tspan><tspan fill="{trk}">░░</tspan>  86%  │</text>',
+            f'<text x="32" y="96" class="art" fill="{mut}" xml:space="preserve">│ <tspan fill="{a}">[✓]</tspan> physics  <tspan class="p2" fill="{asoft}">██████████</tspan><tspan fill="{trk}">░░░░</tspan>  72%  │</text>',
+            f'<text x="32" y="112" class="art" fill="{dim}" xml:space="preserve">│ <tspan class="p3" fill="{a}">[●]</tspan> exams    <tspan class="p3" fill="{a}">████████</tspan><tspan fill="{trk}">░░░░░░</tspan>  58%  │</text>',
+            f'<text x="32" y="128" class="art" fill="{fnt}" xml:space="preserve">└─────────────────────────────────────┘</text>',
+        ]
+
+    if any(k in blob for k in ("pdf", "vdf", "editor", "doc")):
+        return [
+            f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">┌────────────────────┐   <tspan fill="{dim}">[canvas]</tspan></text>',
+            f'<text x="32" y="80" class="art" fill="{mut}" xml:space="preserve">│  <tspan class="p1" fill="{a}">╱╲</tspan>   ╭───────╮    │   <tspan class="p1" fill="{a}">●</tspan> render</text>',
+            f'<text x="32" y="96" class="art" fill="{dim}" xml:space="preserve">│ <tspan class="p2" fill="{asoft}">╱  ╲──╯</tspan>  <tspan fill="{txt}">layer</tspan> │    │   <tspan fill="{dim}">○</tspan> vector</text>',
+            f'<text x="32" y="112" class="art" fill="{dim}" xml:space="preserve">│  <tspan class="p3" fill="{a}">▓▓▓▓▓▒▒▒░░░</tspan>  <tspan class="blink" fill="{a}">█</tspan>   │   <tspan fill="{dim}">✓</tspan> export</text>',
+            f'<text x="32" y="128" class="art" fill="{fnt}" xml:space="preserve">└────────────────────┘</text>',
+        ]
+
+    # Dynamic geometric terminal ASCII fallback for any brand-new repository
+    safe_label = esc(repo["name"][:18])
+    lang_tag = esc((repo.get("language") or "src").lower()[:10])
+    return [
+        f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">     <tspan class="p1" fill="{a}">╱╲</tspan>       <tspan fill="{dim}">$ run</tspan> <tspan fill="{txt}">{safe_label}</tspan></text>',
+        f'<text x="32" y="80" class="art" fill="{dim}" xml:space="preserve">    <tspan class="p2" fill="{asoft}">╱  ╲</tspan>      <tspan fill="{rail}">──────────────────────</tspan></text>',
+        f'<text x="32" y="96" class="art" fill="{mut}" xml:space="preserve">   <tspan class="p1" fill="{a}">╱</tspan> <tspan fill="{txt}">◈◈</tspan> <tspan class="p1" fill="{a}">╲</tspan>     <tspan class="p2" fill="{txt}">▓▓▓▓▓▓</tspan><tspan class="p3" fill="{a}">▒▒▒▒</tspan><tspan fill="{trk}">░░░░</tspan>  {lang_tag}</text>',
+        f'<text x="32" y="112" class="art" fill="{dim}" xml:space="preserve">    <tspan class="p2" fill="{asoft}">╲  ╱</tspan>      <tspan fill="{dim}">status:</tspan> <tspan class="p1" fill="{a}">●</tspan> <tspan fill="{sub}">ready</tspan><tspan class="blink" fill="{a}">█</tspan></text>',
+        f'<text x="32" y="128" class="art" fill="{fnt}" xml:space="preserve">     <tspan class="p3" fill="{fnt}">╲╱</tspan></text>',
+    ]
+
+
+def render_featured_card(theme_name: str, repo: dict) -> str:
+    t = THEMES[theme_name]
+    lines = wrap_lines(repo.get("description") or "", width=46, max_lines=3)
+    while len(lines) < 3:
+        lines.append("")
+    lang = esc(repo.get("language") or "Code")
+    stars = repo.get("stargazers_count", 0)
+    updated = esc(fmt_month_year(repo.get("pushed_at")))
+    name = esc(repo["name"])
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" fill="none">
+  <defs>
+    <clipPath id="asciiClip">
+      <rect x="468" y="48" width="412" height="148" rx="10" />
+    </clipPath>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="{t['sweep_op']}" />
+      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    .mono {{ font-family: {MONO_FONT}; }}
+    .art {{ font-family: {MONO_FONT}; font-size: 11px; white-space: pre; }}
+    .sweep {{ animation: sweepX 5.5s ease-in-out infinite; }}
+    .p1 {{ animation: pulseA 3.2s ease-in-out infinite; }}
+    .p2 {{ animation: pulseA 3.2s ease-in-out 0.6s infinite; }}
+    .p3 {{ animation: pulseA 3.2s ease-in-out 1.2s infinite; }}
+    .blink {{ animation: curBlink 1.1s step-end infinite; }}
+    @keyframes sweepX {{ 0%, 100% {{ transform: translateX(-140px); }} 50% {{ transform: translateX(420px); }} }}
+    @keyframes pulseA {{ 0%, 100% {{ opacity: 0.42; }} 50% {{ opacity: 1; }} }}
+    @keyframes curBlink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+  ]]></style>
+
+  <rect x="0.5" y="0.5" width="899" height="213" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1" />
+  <line x1="1" y1="34" x2="899" y2="34" stroke="{t['inner_border']}" stroke-width="1" />
+  <circle cx="20" cy="17" r="3.5" fill="{t['accent']}" />
+  <circle cx="33" cy="17" r="3.5" fill="{t['chrome_dot']}" />
+  <circle cx="46" cy="17" r="3.5" fill="{t['chrome_dot']}" />
+  <text x="64" y="21" class="mono" font-size="11" fill="{t['muted']}">~/{name}</text>
+  <text x="880" y="21" text-anchor="end" class="mono" font-size="11" fill="{t['dim']}"><tspan fill="{t['accent']}">★</tspan> {stars}  ·  {lang}  ↗</text>
+
+  <text x="28" y="84" class="mono" font-size="24" font-weight="700" fill="{t['text']}" letter-spacing="0.5">{name}</text>
+  <rect x="28" y="96" width="32" height="2" rx="1" fill="{t['accent']}" />
+  <text x="28" y="122" class="mono" font-size="11.5" fill="{t['muted']}">{esc(lines[0])}</text>
+  <text x="28" y="140" class="mono" font-size="11.5" fill="{t['muted']}">{esc(lines[1])}</text>
+  <text x="28" y="158" class="mono" font-size="11.5" fill="{t['muted']}">{esc(lines[2])}</text>
+
+  <g class="mono" font-size="10.5">
+    <circle cx="33" cy="186" r="3.5" fill="{t['accent']}" />
+    <text x="44" y="190" fill="{t['text_sub']}">{lang}</text>
+    <text x="444" y="190" text-anchor="end" fill="{t['faint']}">{updated}</text>
+  </g>
+
+  <rect x="468" y="48" width="412" height="148" rx="10" fill="{t['stage']}" stroke="{t['inner_border']}" stroke-width="1" />
+  <g clip-path="url(#asciiClip)">
+    <rect class="sweep" x="468" y="48" width="120" height="148" fill="url(#sweep)" />
+    <text x="486" y="72" class="art" fill="{t['faint']}" xml:space="preserve">┌──────────────────────────────┐  [pdf]</text>
+    <text x="486" y="88" class="art" fill="{t['muted']}" xml:space="preserve">│ <tspan fill="{t['text']}">page 01</tspan>   <tspan class="p1" fill="{t['accent']}">▄▄▄</tspan>  ink · shapes    │  <tspan fill="{t['dim']}">rtl ✓</tspan></text>
+    <text x="486" y="104" class="art" fill="{t['rail']}" xml:space="preserve">│ ──────────────────────────── │</text>
+    <text x="486" y="120" class="art" fill="{t['dim']}" xml:space="preserve">│   <tspan class="p2" fill="{t['accent_soft']}">╱╲</tspan>    ╭───────────╮        │  <tspan class="p1" fill="{t['accent']}">●</tspan> pen</text>
+    <text x="486" y="136" class="art" fill="{t['dim']}" xml:space="preserve">│  <tspan class="p2" fill="{t['accent']}">╱  ╲───╯</tspan>  <tspan fill="{t['text_sub']}">annotate</tspan> │        │  <tspan fill="{t['faint']}">○</tspan> box</text>
+    <text x="486" y="152" class="art" fill="{t['dim']}" xml:space="preserve">│      <tspan class="p3" fill="{t['accent_soft']}">╲____________╯</tspan> <tspan class="blink" fill="{t['accent']}">█</tspan>        │  <tspan fill="{t['faint']}">◇</tspan> note</text>
+    <text x="486" y="168" class="art" fill="{t['rail']}" xml:space="preserve">│  <tspan class="p1" fill="{t['faint']}">░░░░</tspan><tspan class="p2" fill="{t['muted']}">▒▒▒▒</tspan><tspan class="p3" fill="{t['accent']}">▓▓▓▓████</tspan>            │</text>
+    <text x="486" y="184" class="art" fill="{t['faint']}" xml:space="preserve">└──────────────────────────────┘  native</text>
+  </g>
+</svg>
+"""
+
+
+def render_bento_card(theme_name: str, repo: dict, slot: int) -> str:
+    t = THEMES[theme_name]
+    lines = wrap_lines(repo.get("description") or "", width=52, max_lines=2)
+    line1 = esc(lines[0])
+    line2 = esc(lines[1]) if len(lines) > 1 else ""
+    lang = esc(repo.get("language") or "Code")
+    stars = repo.get("stargazers_count", 0)
+    updated = esc(fmt_month_year(repo.get("pushed_at")))
+    name = esc(repo["name"])
+    dot_color = t["lang_palette"][(slot - 1) % len(t["lang_palette"])]
+    art_lines = "\n    ".join(ascii_scene_for_repo(repo, t))
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="442" height="220" viewBox="0 0 442 220" fill="none">
+  <defs>
+    <clipPath id="stageClip">
+      <rect x="16" y="42" width="410" height="104" rx="9" />
+    </clipPath>
+    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="{t['sweep_op']}" />
+      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+  <style><![CDATA[
+    .mono {{ font-family: {MONO_FONT}; }}
+    .art {{ font-family: {MONO_FONT}; font-size: 10.5px; white-space: pre; }}
+    .sweep {{ animation: sweepX 5.8s ease-in-out infinite; }}
+    .p1 {{ animation: pulseA 2.9s ease-in-out infinite; }}
+    .p2 {{ animation: pulseA 2.9s ease-in-out 0.6s infinite; }}
+    .p3 {{ animation: pulseA 2.9s ease-in-out 1.2s infinite; }}
+    .fade {{ animation: fadeOut 3.4s ease-in-out infinite; }}
+    .blink {{ animation: curBlink 1.1s step-end infinite; }}
+    @keyframes sweepX {{ 0%, 100% {{ transform: translateX(-110px); }} 50% {{ transform: translateX(420px); }} }}
+    @keyframes pulseA {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
+    @keyframes fadeOut {{ 0%, 100% {{ opacity: 0.85; }} 50% {{ opacity: 0.15; }} }}
+    @keyframes curBlink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+  ]]></style>
+  <rect x="0.5" y="0.5" width="441" height="219" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1" />
+  <line x1="1" y1="32" x2="441" y2="32" stroke="{t['inner_border']}" stroke-width="1" />
+  <circle cx="18" cy="16" r="3.2" fill="{t['accent']}" />
+  <circle cx="30" cy="16" r="3.2" fill="{t['chrome_dot']}" />
+  <circle cx="42" cy="16" r="3.2" fill="{t['chrome_dot']}" />
+  <text x="58" y="20" class="mono" font-size="11" font-weight="600" fill="{t['text']}">{name}</text>
+  <text x="424" y="20" text-anchor="end" class="mono" font-size="10.5" fill="{t['dim']}"><tspan fill="{t['accent']}">★</tspan> {stars}  ↗</text>
+
+  <rect x="16" y="42" width="410" height="104" rx="9" fill="{t['stage']}" stroke="{t['inner_border']}" stroke-width="1" />
+  <g clip-path="url(#stageClip)">
+    <rect class="sweep" x="16" y="42" width="100" height="104" fill="url(#sweep)" />
+    {art_lines}
+  </g>
+
+  <text x="18" y="168" class="mono" font-size="11" fill="{t['muted']}">{line1}</text>
+  <text x="18" y="184" class="mono" font-size="11" fill="{t['muted']}">{line2}</text>
+
+  <g class="mono" font-size="10.5">
+    <circle cx="22" cy="204" r="3.4" fill="{dot_color}" />
+    <text x="32" y="207.5" fill="{t['text_sub']}">{lang}</text>
+    <text x="424" y="207.5" text-anchor="end" fill="{t['faint']}">{updated}</text>
+  </g>
+</svg>
+"""
+
+
 def render_stats(theme_name: str, stats: dict) -> str:
     t = THEMES[theme_name]
     latest_repo = esc(stats["latest_repo"])
     latest_date = esc(stats["latest_date"])
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="442" height="176" viewBox="0 0 442 176" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="442" height="162" viewBox="0 0 442 162" fill="none">
   <style><![CDATA[
-    .sans {{ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
-    .pulse {{ animation: blink 2.4s ease-in-out infinite; }}
-    @keyframes blink {{ 0%, 100% {{ opacity: 1; }} 50% {{ opacity: 0.35; }} }}
+    .mono {{ font-family: {MONO_FONT}; }}
   ]]></style>
-  <rect x="0.5" y="0.5" width="441" height="175" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1" />
-  <text x="24" y="32" class="mono" font-size="10.5" font-weight="600" fill="{t['accent']}" letter-spacing="1.4">TELEMETRY // LIVE</text>
-  <circle class="pulse" cx="414" cy="28" r="3.5" fill="{t['accent']}" />
+  <rect x="0.5" y="0.5" width="441" height="161" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1" />
+  <text x="22" y="28" class="mono" font-size="10.5" fill="{t['dim']}">stats</text>
+  <text x="420" y="28" text-anchor="end" class="mono" font-size="10" fill="{t['faint']}">{latest_repo} · {latest_date}</text>
 
-  <g>
-    <rect x="24" y="48" width="190" height="44" rx="8" fill="{t['surface']}" stroke="{t['inner_border']}" stroke-width="1" />
-    <text x="36" y="66" class="mono" font-size="9.5" fill="{t['dim']}" letter-spacing="0.8">TOTAL STARS</text>
-    <text x="36" y="84" class="sans" font-size="16" font-weight="700" fill="{t['text']}">{stats['total_stars']}</text>
+  <g class="mono">
+    <rect x="22" y="42" width="192" height="48" rx="8" fill="{t['surface']}" stroke="{t['inner_border']}" stroke-width="1" />
+    <text x="34" y="60" font-size="9.5" fill="{t['dim']}">stars</text>
+    <text x="34" y="80" font-size="16" font-weight="700" fill="{t['text']}">{stats['total_stars']}</text>
 
-    <rect x="228" y="48" width="190" height="44" rx="8" fill="{t['surface']}" stroke="{t['inner_border']}" stroke-width="1" />
-    <text x="240" y="66" class="mono" font-size="9.5" fill="{t['dim']}" letter-spacing="0.8">PUBLIC REPOS</text>
-    <text x="240" y="84" class="sans" font-size="16" font-weight="700" fill="{t['text']}">{stats['public_repos']}</text>
+    <rect x="228" y="42" width="192" height="48" rx="8" fill="{t['surface']}" stroke="{t['inner_border']}" stroke-width="1" />
+    <text x="240" y="60" font-size="9.5" fill="{t['dim']}">repos</text>
+    <text x="240" y="80" font-size="16" font-weight="700" fill="{t['text']}">{stats['public_repos']}</text>
 
-    <rect x="24" y="100" width="190" height="44" rx="8" fill="{t['surface']}" stroke="{t['inner_border']}" stroke-width="1" />
-    <text x="36" y="118" class="mono" font-size="9.5" fill="{t['dim']}" letter-spacing="0.8">FOLLOWERS</text>
-    <text x="36" y="136" class="sans" font-size="16" font-weight="700" fill="{t['text']}">{stats['followers']}</text>
+    <rect x="22" y="98" width="192" height="48" rx="8" fill="{t['surface']}" stroke="{t['inner_border']}" stroke-width="1" />
+    <text x="34" y="116" font-size="9.5" fill="{t['dim']}">followers</text>
+    <text x="34" y="136" font-size="16" font-weight="700" fill="{t['text']}">{stats['followers']}</text>
 
-    <rect x="228" y="100" width="190" height="44" rx="8" fill="{t['surface']}" stroke="{t['inner_border']}" stroke-width="1" />
-    <text x="240" y="118" class="mono" font-size="9.5" fill="{t['dim']}" letter-spacing="0.8">ACTIVE SINCE</text>
-    <text x="240" y="136" class="sans" font-size="16" font-weight="700" fill="{t['text']}">{esc(stats['since'])}</text>
+    <rect x="228" y="98" width="192" height="48" rx="8" fill="{t['surface']}" stroke="{t['inner_border']}" stroke-width="1" />
+    <text x="240" y="116" font-size="9.5" fill="{t['dim']}">since</text>
+    <text x="240" y="136" font-size="16" font-weight="700" fill="{t['text']}">{esc(stats['since'])}</text>
   </g>
-
-  <text x="24" y="162" class="mono" font-size="10" fill="{t['dim']}">LATEST PUSH <tspan fill="{t['text_sub']}">{latest_repo}</tspan> · {latest_date}</text>
 </svg>
 """
 
@@ -419,136 +614,56 @@ def render_stats(theme_name: str, stats: dict) -> str:
 def render_langs(theme_name: str, lang_items: list[tuple[str, float]]) -> str:
     t = THEMES[theme_name]
     palette = t["lang_palette"]
-    total_w = 394
+    total_w = 398
     gap = 2
     n = len(lang_items)
     usable_w = total_w - gap * max(0, n - 1)
 
     bars = []
-    x = 24.0
+    x = 22.0
     for idx, (_, pct) in enumerate(lang_items):
         w = max(6.0, usable_w * (pct / 100.0))
         if idx == n - 1:
-            w = max(4.0, (24 + total_w) - x)
+            w = max(4.0, (22 + total_w) - x)
         color = palette[idx % len(palette)]
-        bars.append(f'    <rect x="{x:.1f}" y="48" width="{w:.1f}" height="10" fill="{color}" />')
+        bars.append(f'    <rect x="{x:.1f}" y="44" width="{w:.1f}" height="8" fill="{color}" />')
         x += w + gap
 
     legend = []
     for idx, (name, pct) in enumerate(lang_items[:6]):
         col = idx % 2
         row = idx // 2
-        cx = 30 if col == 0 else 234
-        tx = 42 if col == 0 else 246
-        px = 204 if col == 0 else 418
-        cy = 84 + row * 28
+        cx = 28 if col == 0 else 234
+        tx = 40 if col == 0 else 246
+        px = 204 if col == 0 else 420
+        cy = 78 + row * 30
         ty = cy + 4
         color = palette[idx % len(palette)]
         legend.append(
-            f'    <circle cx="{cx}" cy="{cy}" r="4" fill="{color}" />\n'
+            f'    <circle cx="{cx}" cy="{cy}" r="3.6" fill="{color}" />\n'
             f'    <text x="{tx}" y="{ty}" fill="{t["text_sub"]}">{esc(name[:14])}</text>\n'
             f'    <text x="{px}" y="{ty}" text-anchor="end" fill="{t["dim"]}">{pct:.1f}%</text>'
         )
 
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="442" height="176" viewBox="0 0 442 176" fill="none">
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="442" height="162" viewBox="0 0 442 162" fill="none">
   <defs>
     <clipPath id="barClip">
-      <rect x="24" y="48" width="394" height="10" rx="5" />
+      <rect x="22" y="44" width="398" height="8" rx="4" />
     </clipPath>
   </defs>
   <style><![CDATA[
-    .sans {{ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
+    .mono {{ font-family: {MONO_FONT}; }}
   ]]></style>
-  <rect x="0.5" y="0.5" width="441" height="175" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1" />
-  <text x="24" y="32" class="mono" font-size="10.5" font-weight="600" fill="{t['accent']}" letter-spacing="1.4">LANGUAGES // PUBLIC</text>
-  <text x="418" y="32" text-anchor="end" class="mono" font-size="10" fill="{t['faint']}">AUTO-SYNCED</text>
+  <rect x="0.5" y="0.5" width="441" height="161" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1" />
+  <text x="22" y="28" class="mono" font-size="10.5" fill="{t['dim']}">languages</text>
 
-  <rect x="24" y="48" width="394" height="10" rx="5" fill="{t['bar_bg']}" />
+  <rect x="22" y="44" width="398" height="8" rx="4" fill="{t['bar_bg']}" />
   <g clip-path="url(#barClip)">
 {chr(10).join(bars)}
   </g>
 
   <g class="mono" font-size="11">
 {chr(10).join(legend)}
-  </g>
-
-  <text x="24" y="164" class="mono" font-size="9.5" fill="{t['faint']}">WEIGHTED BY CODEBASE BYTES</text>
-</svg>
-"""
-
-
-def render_featured_card(theme_name: str, repo: dict) -> str:
-    t = THEMES[theme_name]
-    lines = wrap_lines(get_description(repo), width=92, max_lines=2)
-    line1 = esc(lines[0])
-    line2 = esc(lines[1]) if len(lines) > 1 else ""
-    lang = esc(repo.get("language") or "Repository")
-    stars = repo.get("stargazers_count", 0)
-    updated = esc(fmt_month_year(repo.get("pushed_at")))
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="136" viewBox="0 0 900 136" fill="none">
-  <style><![CDATA[
-    .sans {{ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
-  ]]></style>
-  <rect x="0.5" y="0.5" width="899" height="135" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1" />
-  <rect x="0.5" y="20" width="3" height="96" rx="1.5" fill="{t['accent']}" />
-
-  <text x="28" y="34" class="mono" font-size="10" font-weight="600" fill="{t['accent']}" letter-spacing="1.4">FLAGSHIP // FEATURED REPOSITORY</text>
-  <text x="872" y="34" text-anchor="end" class="mono" font-size="14" fill="{t['dim']}">↗</text>
-
-  <text x="28" y="64" class="sans" font-size="22" font-weight="700" fill="{t['text']}">{esc(repo['name'])}</text>
-  <text x="28" y="88" class="sans" font-size="13" fill="{t['muted']}">{line1}</text>
-  <text x="28" y="106" class="sans" font-size="13" fill="{t['muted']}">{line2}</text>
-
-  <g class="mono" font-size="11">
-    <circle cx="678" cy="112" r="4" fill="{t['accent']}" />
-    <text x="688" y="116" fill="{t['text_sub']}">{lang}</text>
-    <text x="794" y="116" fill="{t['text_sub']}"><tspan fill="{t['accent']}">★</tspan> {stars}</text>
-    <text x="872" y="116" text-anchor="end" fill="{t['faint']}">{updated}</text>
-  </g>
-</svg>
-"""
-
-
-def render_bento_card(theme_name: str, repo: dict, slot: int, is_latest: bool = False) -> str:
-    t = THEMES[theme_name]
-    lines = wrap_lines(get_description(repo), width=52, max_lines=2)
-    line1 = esc(lines[0])
-    line2 = esc(lines[1]) if len(lines) > 1 else ""
-    lang = esc(repo.get("language") or "Repository")
-    stars = repo.get("stargazers_count", 0)
-    updated = esc(fmt_month_year(repo.get("pushed_at")))
-    dot_color = t["lang_palette"][(slot - 1) % len(t["lang_palette"])]
-
-    if is_latest:
-        badge = (
-            f'  <rect x="24" y="20" width="60" height="20" rx="5" fill="{t["pill_bg"]}" stroke="{t["pill_border"]}" stroke-width="1" />\n'
-            f'  <text x="54" y="33.5" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" fill="{t["pill_text"]}" letter-spacing="1">LATEST</text>'
-        )
-    else:
-        badge = f'  <text x="24" y="33" class="mono" font-size="9.5" font-weight="600" fill="{t["dim"]}" letter-spacing="1.2">0{slot} // REPOSITORY</text>'
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="442" height="154" viewBox="0 0 442 154" fill="none">
-  <style><![CDATA[
-    .sans {{ font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }}
-    .mono {{ font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }}
-  ]]></style>
-  <rect x="0.5" y="0.5" width="441" height="153" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1" />
-
-{badge}
-  <text x="418" y="34" text-anchor="end" class="mono" font-size="13" fill="{t['dim']}">↗</text>
-
-  <text x="24" y="64" class="sans" font-size="18" font-weight="700" fill="{t['text']}">{esc(repo['name'])}</text>
-  <text x="24" y="88" class="sans" font-size="12.5" fill="{t['muted']}">{line1}</text>
-  <text x="24" y="106" class="sans" font-size="12.5" fill="{t['muted']}">{line2}</text>
-
-  <g class="mono" font-size="11">
-    <circle cx="29" cy="132" r="3.8" fill="{dot_color}" />
-    <text x="40" y="136" fill="{t['text_sub']}">{lang}</text>
-    <text x="338" y="136" text-anchor="end" fill="{t['text_sub']}"><tspan fill="{t['accent']}">★</tspan> {stars}</text>
-    <text x="418" y="136" text-anchor="end" fill="{t['faint']}">{updated}</text>
   </g>
 </svg>
 """
@@ -609,28 +724,6 @@ def build_bento_markdown(flagship: dict, grid: list[dict]) -> str:
     return "\n".join(lines)
 
 
-def build_archive_markdown(repos: list[dict]) -> str:
-    visible = [
-        r for r in repos
-        if not r.get("fork") and r["name"].lower() != USERNAME.lower()
-    ]
-    visible.sort(key=lambda r: (r.get("pushed_at") or ""), reverse=True)
-
-    rows = [
-        "| Repository | Description | Language | Stars | Updated |",
-        "| :--- | :--- | :--- | :---: | :---: |",
-    ]
-    for r in visible:
-        desc = get_description(r).replace("|", "\\|")
-        if len(desc) > 84:
-            desc = desc[:83].rstrip() + "…"
-        lang = r.get("language") or "—"
-        stars = r.get("stargazers_count", 0)
-        updated = fmt_month_year(r.get("pushed_at"))
-        rows.append(f'| **[{r["name"]}]({r["html_url"]})** | {desc} | `{lang}` | ★ {stars} | {updated} |')
-    return "\n".join(rows)
-
-
 def replace_section(content: str, marker: str, replacement: str) -> str:
     pattern = re.compile(rf"(<!-- {marker}:START -->)(.*?)(<!-- {marker}:END -->)", re.DOTALL)
     return pattern.sub(rf"\1\n{replacement}\n\3", content)
@@ -656,7 +749,6 @@ def main() -> None:
         "since": (user.get("created_at") or "2023")[:4],
         "latest_repo": latest_repo_obj["name"],
         "latest_date": (latest_repo_obj.get("pushed_at") or "")[:10] or dt.date.today().isoformat(),
-        "synced_date": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d"),
     }
 
     lang_bytes: dict[str, int] = {}
@@ -693,14 +785,13 @@ def main() -> None:
         )
         for idx, repo in enumerate(grid, start=1):
             (ASSETS / f"project-{idx}-{theme_name}.svg").write_text(
-                render_bento_card(theme_name, repo, slot=idx, is_latest=(idx == 1)),
+                render_bento_card(theme_name, repo, slot=idx),
                 encoding="utf-8",
             )
 
     if README.exists():
         md = README.read_text(encoding="utf-8")
         md = replace_section(md, "BENTO", build_bento_markdown(flagship, grid))
-        md = replace_section(md, "ARCHIVE", build_archive_markdown(repos))
         README.write_text(md, encoding="utf-8")
 
 
