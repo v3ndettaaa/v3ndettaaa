@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="442" height="154" viewBox="0 0 442 154" fill="none">
+  <style><![CDATA[
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  ]]></style>
+  <rect x="0.5" y="0.5" width="441" height="153" rx="14" fill="#FAFAFA" stroke="#E4E4E7" stroke-width="1" />
+
+  <text x="24" y="33" class="mono" font-size="9.5" font-weight="600" fill="#71717A" letter-spacing="1.2">02 // REPOSITORY</text>
+  <text x="418" y="34" text-anchor="end" class="mono" font-size="13" fill="#71717A">↗</text>
+
+  <text x="24" y="64" class="sans" font-size="18" font-weight="700" fill="#09090B">HaveAll</text>
+  <text x="24" y="88" class="sans" font-size="12.5" fill="#52525B">A connectivity toolkit with a Telegram bot and an Android</text>
+  <text x="24" y="106" class="sans" font-size="12.5" fill="#52525B">client — built for fast, reliable access.</text>
+
+  <g class="mono" font-size="11">
+    <circle cx="29" cy="132" r="3.8" fill="#18181B" />
+    <text x="40" y="136" fill="#27272A">Python</text>
+    <text x="338" y="136" text-anchor="end" fill="#27272A"><tspan fill="#BE123C">★</tspan> 19</text>
+    <text x="418" y="136" text-anchor="end" fill="#71717A">Jun 2026</text>
+  </g>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="136" viewBox="0 0 900 136" fill="none">
+  <style><![CDATA[
+    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+  ]]></style>
+  <rect x="0.5" y="0.5" width="899" height="135" rx="14" fill="#000000" stroke="#1F1F26" stroke-width="1" />
+  <rect x="0.5" y="20" width="3" height="96" rx="1.5" fill="#E11D48" />
+
+  <text x="28" y="34" class="mono" font-size="10" font-weight="600" fill="#E11D48" letter-spacing="1.4">FLAGSHIP // FEATURED REPOSITORY</text>
+  <text x="872" y="34" text-anchor="end" class="mono" font-size="14" fill="#71717A">↗</text>
+
+  <text x="28" y="64" class="sans" font-size="22" font-weight="700" fill="#FAFAFA">veditor</text>
+  <text x="28" y="88" class="sans" font-size="13" fill="#A1A1AA">A fast, private PDF editor &amp; annotator with pressure-sensitive ink, smart shape fitting, multi-object</text>
+  <text x="28" y="106" class="sans" font-size="13" fill="#A1A1AA">sticky notes, RTL/Persian support, and native PDF export.</text>
+
+  <g class="mono" font-size="11">
+    <circle cx="678" cy="112" r="4" fill="#E11D48" />
+    <text x="688" y="116" fill="#D4D4D8">TypeScript</text>
+    <text x="794" y="116" fill="#D4D4D8"><tspan fill="#E11D48">★</tspan> 20</text>
+    <text x="872" y="116" text-anchor="end" fill="#52525B">Nov 2026</text>
+  </g>
+</svg>
