@@ -20,6 +20,28 @@
 </p>
 <!-- BENTO:END -->
 
+<details>
+<summary><code>repositories</code></summary>
+<br />
+
+<!-- ARCHIVE:START -->
+| Repo | Description | Lang | Stars | Updated |
+| :--- | :--- | :--- | :---: | :---: |
+| **[veditor](https://github.com/v3ndettaaa/veditor)** | A fast, private PDF editor & annotator with pressure-sensitive ink, smart shape… | `TypeScript` | ★ 20 | Nov 2026 |
+| **[vmd](https://github.com/v3ndettaaa/vmd)** | An offline-first Markdown editor and reading workspace for Linux and desktop, fe… | `TypeScript` | ★ 0 | Nov 2026 |
+| **[vdf](https://github.com/v3ndettaaa/vdf)** | a pdf editor to use! | `JavaScript` | ★ 0 | Oct 2026 |
+| **[v3ndettaaa.github.io](https://github.com/v3ndettaaa/v3ndettaaa.github.io)** | Terminal-inspired portfolio site — v3ndettaaa.github.io | `CSS` | ★ 1 | Sep 2026 |
+| **[GetRidOfThem](https://github.com/v3ndettaaa/GetRidOfThem)** | a simple way to have your mental health | `JavaScript` | ★ 3 | Aug 2026 |
+| **[whoisaround](https://github.com/v3ndettaaa/whoisaround)** | who is around you? | `—` | ★ 1 | Jul 2026 |
+| **[Konkur-Helper](https://github.com/v3ndettaaa/Konkur-Helper)** | a simple maze planner for education | `Kotlin` | ★ 2 | Jul 2026 |
+| **[HaveAll](https://github.com/v3ndettaaa/HaveAll)** | have it all! | `Python` | ★ 19 | Jun 2026 |
+| **[ServerFlow](https://github.com/v3ndettaaa/ServerFlow)** | An all-in-one Telegram bot for automated VPS management, remote SSH deployments,… | `Python` | ★ 0 | Jun 2026 |
+| **[IranNetScanner](https://github.com/v3ndettaaa/IranNetScanner)** | All-in-one terminal network scanning and diagnostic tool for Iran's Internet env… | `Python` | ★ 0 | May 2026 |
+| **[TgProxBot](https://github.com/v3ndettaaa/TgProxBot)** | — | `Python` | ★ 0 | Aug 2025 |
+<!-- ARCHIVE:END -->
+
+</details>
+
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
@@ -34,5 +56,13 @@
 </p>
 
 <p align="center">
-  <img alt="contributions" src="https://raw.githubusercontent.com/v3ndettaaa/v3ndettaaa/snake-output/snake.svg" width="100%" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
+    <img alt="stack" src="./assets/stack-dark.svg" width="100%" />
+  </picture>
+</p>
+
+<p align="center">
+  <img alt="snake" src="https://raw.githubusercontent.com/v3ndettaaa/v3ndettaaa/snake-output/snake.svg" width="100%" />
 </p>
