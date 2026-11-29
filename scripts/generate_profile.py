@@ -8,7 +8,6 @@ import html
 import json
 import os
 import re
-import textwrap
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -19,7 +18,7 @@ ROOT = Path(__file__).resolve().parent.parent
 ASSETS = ROOT / "assets"
 README = ROOT / "README.md"
 
-EXCLUDED_FROM_BENTO = {USERNAME.lower(), f"{USERNAME.lower()}.github.io"}
+EXCLUDED_FROM_FETCH = {USERNAME.lower(), f"{USERNAME.lower()}.github.io"}
 PINNED_FLAGSHIP = "veditor"
 MONO_STACK = "'Geist Mono', 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', ui-monospace, Menlo, Consolas, monospace"
 
@@ -27,10 +26,9 @@ THEMES = {
     "dark": {
         "bg": "#000000",
         "surface": "#060608",
-        "stage": "#050507",
         "border": "#1F1F26",
         "inner_border": "#18181B",
-        "chrome_dot": "#27272A",
+        "dash_border": "#1F1F26",
         "accent": "#E11D48",
         "accent_soft": "#FB7185",
         "text": "#FAFAFA",
@@ -46,12 +44,20 @@ THEMES = {
         "ring_inner": "#3F3F46",
         "bar_bg": "#18181B",
         "lang_palette": ["#E11D48", "#F4F4F5", "#A1A1AA", "#71717A", "#52525B", "#3F3F46"],
-        "sweep_op": "0.13",
+        "swatches": ["#18181B", "#27272A", "#52525B", "#A1A1AA", "#FAFAFA", "#881337", "#E11D48", "#FB7185"],
+        "ring_c0": "#71717A",
+        "ring_c1": "#A1A1AA",
+        "ring_c2": "#D4D4D8",
         "vignette": True,
         "glow": True,
         "aura_mid": "#9F1239",
         "aura_op0": "0.46",
         "aura_op1": "0.18",
+        "fetch_aura_mid": "#881337",
+        "fetch_aura_op0": "0.24",
+        "fetch_aura_op1": "0.08",
+        "sheen_op": "0.16",
+        "fetch_scan_op": "0.055",
         "scan_op": "0.09",
         "shadow_color": "#000000",
         "shadow_op": "0.92",
@@ -68,10 +74,9 @@ THEMES = {
     "light": {
         "bg": "#FAFAFA",
         "surface": "#FFFFFF",
-        "stage": "#FFFFFF",
         "border": "#E4E4E7",
         "inner_border": "#E4E4E7",
-        "chrome_dot": "#D4D4D8",
+        "dash_border": "#D4D4D8",
         "accent": "#BE123C",
         "accent_soft": "#E11D48",
         "text": "#09090B",
@@ -87,12 +92,20 @@ THEMES = {
         "ring_inner": "#A1A1AA",
         "bar_bg": "#E4E4E7",
         "lang_palette": ["#BE123C", "#18181B", "#52525B", "#71717A", "#A1A1AA", "#D4D4D8"],
-        "sweep_op": "0.09",
+        "swatches": ["#E4E4E7", "#A1A1AA", "#52525B", "#27272A", "#09090B", "#881337", "#BE123C", "#E11D48"],
+        "ring_c0": "#71717A",
+        "ring_c1": "#52525B",
+        "ring_c2": "#27272A",
         "vignette": False,
         "glow": False,
         "aura_mid": "#FDA4AF",
         "aura_op0": "0.22",
         "aura_op1": "0.14",
+        "fetch_aura_mid": "#FDA4AF",
+        "fetch_aura_op0": "0.14",
+        "fetch_aura_op1": "0.08",
+        "sheen_op": "0.10",
+        "fetch_scan_op": "0.045",
         "scan_op": "0.07",
         "shadow_color": "#09090B",
         "shadow_op": "0.18",
@@ -136,17 +149,13 @@ def fmt_month_year(iso_str: str | None) -> str:
         return iso_str[:10]
 
 
-def wrap_lines(text: str, width: int, max_lines: int = 2) -> list[str]:
+def trim_one_line(text: str | None, max_len: int = 66) -> str:
     clean = " ".join((text or "").split())
     if not clean:
-        return ["—"]
-    lines = textwrap.wrap(clean, width=width)
-    if len(lines) > max_lines:
-        trimmed = lines[max_lines - 1]
-        if len(trimmed) > width - 1:
-            trimmed = trimmed[: width - 1].rstrip(" .,;:-")
-        lines = lines[: max_lines - 1] + [trimmed + "…"]
-    return lines
+        return "—"
+    if len(clean) <= max_len:
+        return clean
+    return clean[: max_len - 1].rstrip(" .,;:-") + "…"
 
 
 def render_hero(theme_name: str, stats: dict) -> str:
@@ -366,201 +375,156 @@ def render_hero(theme_name: str, stats: dict) -> str:
 """
 
 
-def ascii_art_for_repo(name: str, lang: str, t: dict) -> list[str]:
-    key = name.lower()
-    a, a2, tx, sub, mut, dim, fnt, bar = (
-        t["accent"],
-        t["accent_soft"],
-        t["text"],
-        t["text_sub"],
-        t["muted"],
-        t["dim"],
-        t["faint"],
-        t["bar_bg"],
+def render_projects_fetch(theme_name: str, projects: list[dict], stats: dict) -> str:
+    t = THEMES[theme_name]
+    glow_filter_def = (
+        """    <filter id="vGlow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="1.4" result="blur" />
+      <feMerge>
+        <feMergeNode in="blur" />
+        <feMergeNode in="SourceGraphic" />
+      </feMerge>
+    </filter>"""
+        if t["glow"]
+        else ""
+    )
+    glow_attr = ' filter="url(#vGlow)"' if t["glow"] else ""
+    a, a2 = t["accent"], t["accent_soft"]
+    r0, r1, r2 = t["ring_c0"], t["ring_c1"], t["ring_c2"]
+
+    swatch_rects = "\n        ".join(
+        f'<rect x="{idx * 26}" y="0" width="22" height="9" rx="2.5" fill="{color}" />'
+        for idx, color in enumerate(t["swatches"])
     )
 
-    if key == "vmd":
-        return [
-            f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">┌─ source.md ───────┬─ preview ───────────┐</text>',
-            f'<text x="32" y="80" class="art" fill="{mut}" xml:space="preserve">│ <tspan fill="{a}">#</tspan> <tspan fill="{tx}">notes</tspan>           │ <tspan class="p1" fill="{tx}">▓▓▓▓▓▓▓▓▓</tspan>           │</text>',
-            f'<text x="32" y="96" class="art" fill="{dim}" xml:space="preserve">│ <tspan fill="{a2}">&gt;</tspan> rtl · offline   │ <tspan fill="{a}">┃</tspan> <tspan class="p2" fill="{mut}">▒▒▒▒▒▒▒▒▒▒▒▒</tspan>      │</text>',
-            f'<text x="32" y="112" class="art" fill="{dim}" xml:space="preserve">│ - split mode<tspan class="blink" fill="{a}">█</tspan>     │ <tspan fill="{a}">•</tspan> <tspan class="p3" fill="{dim}">░░░░░░░░░</tspan>         │</text>',
-            f'<text x="32" y="128" class="art" fill="{fnt}" xml:space="preserve">└───────────────────┴─────────────────────┘</text>',
-        ]
+    rows_svg = []
+    for idx, repo in enumerate(projects[:5], start=1):
+        y_title = 111 + (idx - 1) * 44
+        y_desc = y_title + 17
+        name = esc(repo["name"][:22])
+        lang = esc((repo.get("language") or "—")[:14])
+        stars = repo.get("stargazers_count", 0)
+        updated = esc(fmt_month_year(repo.get("pushed_at")))
+        desc = esc(trim_one_line(repo.get("description"), max_len=66))
+        rows_svg.append(
+            f'      <text x="340" y="{y_title}" font-size="12.5" font-weight="700" fill="{t["text"]}"><tspan class="m{idx}" fill="{a}">▸</tspan> {name}</text>\n'
+            f'      <text x="534" y="{y_title}" font-size="10.5" fill="{t["dim"]}">{lang}</text>\n'
+            f'      <text x="794" y="{y_title}" text-anchor="end" font-size="10.5" fill="{t["text_sub"]}"><tspan fill="{a}">★</tspan> {stars}</text>\n'
+            f'      <text x="874" y="{y_title}" text-anchor="end" font-size="10.5" fill="{t["faint"]}">{updated}</text>\n'
+            f'      <text x="356" y="{y_desc}" font-size="10.5" fill="{t["muted"]}"><tspan fill="{t["deep"]}">└─</tspan> {desc}</text>'
+        )
 
-    if key == "haveall":
-        return [
-            f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">            <tspan class="p3" fill="{fnt}">╭───────╮</tspan>            <tspan fill="{dim}">[node]</tspan></text>',
-            f'<text x="32" y="80" class="art" fill="{dim}" xml:space="preserve">       <tspan class="p3" fill="{dim}">((</tspan>  <tspan class="p2" fill="{a2}">╭─┴─╮</tspan>   <tspan class="p3" fill="{dim}">))</tspan>   <tspan class="p1" fill="{a}">───►</tspan>  <tspan fill="{sub}">relay</tspan></text>',
-            f'<text x="32" y="96" class="art" fill="{mut}" xml:space="preserve">      <tspan class="p3" fill="{dim}">(((</tspan>  <tspan class="p2" fill="{a}">│</tspan> <tspan class="p1" fill="{tx}">●</tspan> <tspan class="p2" fill="{a}">│</tspan>  <tspan class="p3" fill="{dim}">)))</tspan>  <tspan class="p2" fill="{a2}">◄───</tspan>  <tspan fill="{mut}">client</tspan></text>',
-            f'<text x="32" y="112" class="art" fill="{dim}" xml:space="preserve">       <tspan class="p3" fill="{dim}">((</tspan>  <tspan class="p2" fill="{a2}">╰─┬─╯</tspan>   <tspan class="p3" fill="{dim}">))</tspan>   <tspan class="p3" fill="{fnt}">────</tspan>  <tspan fill="{dim}">bot</tspan></text>',
-            f'<text x="32" y="128" class="art" fill="{fnt}" xml:space="preserve">            <tspan class="p3" fill="{fnt}">╰───────╯</tspan>            <tspan class="p1" fill="{a}">●</tspan> <tspan fill="{fnt}">up</tspan></text>',
-        ]
-
-    if key == "getridofthem":
-        return [
-            f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">  <tspan class="p3" fill="{fnt}">░#@%$!*</tspan>  <tspan fill="{t["deep"]}">╲</tspan>   <tspan class="p1" fill="{a}">┃</tspan>   <tspan fill="{dim}">clean feed</tspan></text>',
-            f'<text x="32" y="80" class="art" fill="{dim}" xml:space="preserve">  <tspan class="p3" fill="{dim}">▒noise!&amp;</tspan>  <tspan class="p1" fill="{a}">──►</tspan> <tspan class="p1" fill="{a}">┃</tspan> <tspan class="p2" fill="{tx}">───────────</tspan></text>',
-            f'<text x="32" y="96" class="art" fill="{fnt}" xml:space="preserve">  <tspan class="p3" fill="{fnt}">▓spam?#@</tspan>  <tspan class="p2" fill="{a2}">──►</tspan> <tspan class="p1" fill="{a}">┃</tspan> <tspan fill="{sub}">───────────</tspan></text>',
-            f'<text x="32" y="112" class="art" fill="{fnt}" xml:space="preserve">  <tspan class="p3" fill="{t["deep"]}">░bot*!%$</tspan>  <tspan fill="{t["deep"]}">╱</tspan>   <tspan class="p1" fill="{a}">┃</tspan>   <tspan fill="{fnt}">filtered ✓</tspan></text>',
-            f'<text x="32" y="128" class="art" fill="{t["deep"]}" xml:space="preserve">  [raw]        [shield]    [quiet]</text>',
-        ]
-
-    if key == "konkur-helper":
-        return [
-            f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">┌─ plan ──────────────────────────────┐</text>',
-            f'<text x="32" y="80" class="art" fill="{mut}" xml:space="preserve">│ <tspan fill="{a}">[✓]</tspan> math     <tspan class="p1" fill="{tx}">████████████</tspan><tspan fill="{bar}">░░</tspan>  86%  │</text>',
-            f'<text x="32" y="96" class="art" fill="{mut}" xml:space="preserve">│ <tspan fill="{a}">[✓]</tspan> physics  <tspan class="p2" fill="{a2}">██████████</tspan><tspan fill="{bar}">░░░░</tspan>  72%  │</text>',
-            f'<text x="32" y="112" class="art" fill="{dim}" xml:space="preserve">│ <tspan class="p3" fill="{a}">[●]</tspan> exams    <tspan class="p3" fill="{a}">████████</tspan><tspan fill="{bar}">░░░░░░</tspan>  58%  │</text>',
-            f'<text x="32" y="128" class="art" fill="{fnt}" xml:space="preserve">└─────────────────────────────────────┘</text>',
-        ]
-
-    if key in {"irannetscanner", "serverflow"}:
-        return [
-            f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">$ scan --probe <tspan fill="{tx}">{esc(name[:16])}</tspan></text>',
-            f'<text x="32" y="80" class="art" fill="{dim}" xml:space="preserve">  [01] edge   <tspan class="p1" fill="{a}">━━━━━━━━━━</tspan>  24ms  ok</text>',
-            f'<text x="32" y="96" class="art" fill="{dim}" xml:space="preserve">  [02] dns    <tspan class="p2" fill="{a2}">━━━━━━━</tspan>     31ms  ok</text>',
-            f'<text x="32" y="112" class="art" fill="{dim}" xml:space="preserve">  [03] tls    <tspan class="p3" fill="{tx}">━━━━━━━━━━━━</tspan> 19ms  ok</text>',
-            f'<text x="32" y="128" class="art" fill="{fnt}" xml:space="preserve">  &gt; ready<tspan class="blink" fill="{a}">█</tspan></text>',
-        ]
-
-    short = esc(name[:18])
-    short_lang = esc((lang or "src").lower()[:12])
-    return [
-        f'<text x="32" y="64" class="art" fill="{fnt}" xml:space="preserve">$ run <tspan fill="{tx}">{short}</tspan> <tspan fill="{dim}">[{short_lang}]</tspan></text>',
-        f'<text x="32" y="80" class="art" fill="{dim}" xml:space="preserve">  ├─ <tspan class="p1" fill="{a}">▸</tspan> init    <tspan class="p1" fill="{tx}">██████████</tspan><tspan fill="{bar}">░░</tspan></text>',
-        f'<text x="32" y="96" class="art" fill="{dim}" xml:space="preserve">  ├─ <tspan class="p2" fill="{a2}">▸</tspan> build   <tspan class="p2" fill="{a2}">████████████</tspan></text>',
-        f'<text x="32" y="112" class="art" fill="{dim}" xml:space="preserve">  └─ <tspan class="p3" fill="{a}">●</tspan> live    <tspan fill="{sub}">0 errors</tspan><tspan class="blink" fill="{a}">█</tspan></text>',
-        f'<text x="32" y="128" class="art" fill="{fnt}" xml:space="preserve">  ───────────────────────────────────</text>',
-    ]
-
-
-def render_featured_card(theme_name: str, repo: dict) -> str:
-    t = THEMES[theme_name]
-    lines = wrap_lines(repo.get("description") or "", width=46, max_lines=3)
-    while len(lines) < 3:
-        lines.append("")
-    lang = esc(repo.get("language") or "Repository")
-    stars = repo.get("stargazers_count", 0)
-    updated = esc(fmt_month_year(repo.get("pushed_at")))
-    name = esc(repo["name"])
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="214" viewBox="0 0 900 214" fill="none">
+    shown = len(projects[:5])
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="900" height="346" viewBox="0 0 900 346" fill="none">
   <defs>
-    <clipPath id="asciiClip">
-      <rect x="468" y="48" width="412" height="148" rx="10" />
+    <clipPath id="panelClip">
+      <rect x="0.5" y="0.5" width="899" height="345" rx="16" />
     </clipPath>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0" />
-      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="{t['sweep_op']}" />
-      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0" />
+    <clipPath id="asciiPaneClip">
+      <rect x="18" y="54" width="292" height="274" rx="10" />
+    </clipPath>
+    <radialGradient id="asciiAura" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="{t['fetch_aura_op0']}" />
+      <stop offset="55%" stop-color="{t['fetch_aura_mid']}" stop-opacity="{t['fetch_aura_op1']}" />
+      <stop offset="100%" stop-color="{t['bg']}" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="{a}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{a2}" stop-opacity="{t['sheen_op']}" />
+      <stop offset="100%" stop-color="{a}" stop-opacity="0" />
     </linearGradient>
+    <linearGradient id="scanLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="{a}" stop-opacity="0" />
+      <stop offset="50%" stop-color="{a}" stop-opacity="{t['fetch_scan_op']}" />
+      <stop offset="100%" stop-color="{a}" stop-opacity="0" />
+    </linearGradient>
+{glow_filter_def}
   </defs>
+
   <style><![CDATA[
     .mono {{ font-family: {MONO_STACK}; }}
-    .art {{ font-family: {MONO_STACK}; font-size: 11px; white-space: pre; }}
-    .sweep {{ animation: sweepX 5.5s ease-in-out infinite; }}
-    .p1 {{ animation: pulseA 3.2s ease-in-out infinite; }}
-    .p2 {{ animation: pulseA 3.2s ease-in-out 0.6s infinite; }}
-    .p3 {{ animation: pulseA 3.2s ease-in-out 1.2s infinite; }}
-    .blink {{ animation: curBlink 1.1s step-end infinite; }}
-    @keyframes sweepX {{ 0%, 100% {{ transform: translateX(-140px); }} 50% {{ transform: translateX(420px); }} }}
-    @keyframes pulseA {{ 0%, 100% {{ opacity: 0.42; }} 50% {{ opacity: 1; }} }}
+    .art {{ font-family: {MONO_STACK}; font-size: 11.5px; white-space: pre; }}
+    .aura {{ transform-box: fill-box; transform-origin: center; animation: auraBreath 5.5s ease-in-out infinite; }}
+    .sheen {{ animation: sheenMove 6.4s ease-in-out infinite; }}
+    .scan {{ animation: scanDown 8.5s ease-in-out infinite; }}
+    .cursor {{ animation: curBlink 1.1s step-end infinite; }}
+    .v0 {{ animation: vWave 4.2s ease-in-out 0.00s infinite; }}
+    .v1 {{ animation: vWave 4.2s ease-in-out 0.16s infinite; }}
+    .v2 {{ animation: vWave 4.2s ease-in-out 0.32s infinite; }}
+    .v3 {{ animation: vWave 4.2s ease-in-out 0.48s infinite; }}
+    .v4 {{ animation: vWave 4.2s ease-in-out 0.64s infinite; }}
+    .v5 {{ animation: vWave 4.2s ease-in-out 0.80s infinite; }}
+    .v6 {{ animation: vWave 4.2s ease-in-out 0.96s infinite; }}
+    .v7 {{ animation: vWave 4.2s ease-in-out 1.12s infinite; }}
+    .r0 {{ animation: ringWave 5.4s ease-in-out 0.0s infinite; }}
+    .r1 {{ animation: ringWave 5.4s ease-in-out 0.9s infinite; }}
+    .r2 {{ animation: ringWave 5.4s ease-in-out 1.8s infinite; }}
+    .m1 {{ animation: markerPulse 3.6s ease-in-out 0.00s infinite; }}
+    .m2 {{ animation: markerPulse 3.6s ease-in-out 0.45s infinite; }}
+    .m3 {{ animation: markerPulse 3.6s ease-in-out 0.90s infinite; }}
+    .m4 {{ animation: markerPulse 3.6s ease-in-out 1.35s infinite; }}
+    .m5 {{ animation: markerPulse 3.6s ease-in-out 1.80s infinite; }}
+    @keyframes auraBreath {{ 0%, 100% {{ transform: scale(0.92); opacity: 0.7; }} 50% {{ transform: scale(1.08); opacity: 1; }} }}
+    @keyframes sheenMove {{ 0%, 100% {{ transform: translateX(-140px); opacity: 0.4; }} 50% {{ transform: translateX(310px); opacity: 0.95; }} }}
+    @keyframes scanDown {{ 0%, 100% {{ transform: translateY(-40px); }} 50% {{ transform: translateY(350px); }} }}
     @keyframes curBlink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
+    @keyframes vWave {{ 0%, 100% {{ fill: {a}; opacity: 0.82; }} 45% {{ fill: {a2}; opacity: 1; }} }}
+    @keyframes ringWave {{ 0%, 100% {{ opacity: 0.44; }} 50% {{ opacity: 0.92; }} }}
+    @keyframes markerPulse {{ 0%, 100% {{ opacity: 0.45; }} 50% {{ opacity: 1; }} }}
   ]]></style>
 
-  <rect x="0.5" y="0.5" width="899" height="213" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1" />
-  <line x1="1" y1="34" x2="899" y2="34" stroke="{t['inner_border']}" stroke-width="1" />
-  <circle cx="20" cy="17" r="3.5" fill="{t['accent']}" />
-  <circle cx="33" cy="17" r="3.5" fill="{t['chrome_dot']}" />
-  <circle cx="46" cy="17" r="3.5" fill="{t['chrome_dot']}" />
-  <text x="64" y="21" class="mono" font-size="11" fill="{t['muted']}">~/{name}</text>
-  <text x="880" y="21" text-anchor="end" class="mono" font-size="11" fill="{t['dim']}"><tspan fill="{t['accent']}">★</tspan> {stars}  ·  {lang}  ↗</text>
+  <rect x="0.5" y="0.5" width="899" height="345" rx="16" fill="{t['bg']}" />
 
-  <text x="28" y="84" class="mono" font-size="24" font-weight="700" fill="{t['text']}" letter-spacing="0.5">{name}</text>
-  <rect x="28" y="96" width="32" height="2" rx="1" fill="{t['accent']}" />
-  <text x="28" y="122" class="mono" font-size="11.5" fill="{t['muted']}">{esc(lines[0])}</text>
-  <text x="28" y="140" class="mono" font-size="11.5" fill="{t['muted']}">{esc(lines[1])}</text>
-  <text x="28" y="158" class="mono" font-size="11.5" fill="{t['muted']}">{esc(lines[2])}</text>
+  <g clip-path="url(#panelClip)">
+    <rect class="scan" x="0" y="0" width="900" height="34" fill="url(#scanLine)" />
 
-  <g class="mono" font-size="10.5">
-    <circle cx="33" cy="186" r="3.5" fill="{t['accent']}" />
-    <text x="44" y="190" fill="{t['text_sub']}">{lang}</text>
-    <text x="444" y="190" text-anchor="end" fill="{t['faint']}">{updated}</text>
+    <text x="26" y="30" class="mono" font-size="11.5" fill="{t['dim']}"><tspan fill="{a}" font-weight="700">{esc(USERNAME)}</tspan><tspan fill="{t['deep']}">@</tspan><tspan fill="{t['text_sub']}">arch</tspan>  <tspan fill="{t['faint']}">~</tspan>  <tspan fill="{a}">&gt;</tspan> <tspan fill="{t['text']}">fastfetch --projects</tspan><tspan class="cursor" fill="{a}"> █</tspan></text>
+    <text x="874" y="30" text-anchor="end" class="mono" font-size="10.5" fill="{t['faint']}">github · live</text>
+    <line x1="20" y1="44" x2="880" y2="44" stroke="{t['inner_border']}" stroke-width="1" />
+
+    <g clip-path="url(#asciiPaneClip)">
+      <circle class="aura" cx="164" cy="176" r="118" fill="url(#asciiAura)" />
+      <rect class="sheen" x="18" y="54" width="96" height="274" fill="url(#sheenGrad)" />
+
+      <g{glow_attr}>
+        <text x="56" y="76"  class="art" xml:space="preserve">  <tspan class="v0" fill="{a}">▀███</tspan>                   <tspan class="v0" fill="{a}">███▀</tspan>  </text>
+        <text x="56" y="91"  class="art" xml:space="preserve">   <tspan class="v1" fill="{a}">███</tspan>     <tspan class="r0" fill="{r0}">░▒▓▓▓▓▓▒░</tspan>     <tspan class="v1" fill="{a}">███</tspan>   </text>
+        <text x="56" y="106" class="art" xml:space="preserve">    <tspan class="v1" fill="{a}">███</tspan>  <tspan class="r0" fill="{r0}">░▒▓</tspan>       <tspan class="r0" fill="{r0}">▓▒░</tspan>  <tspan class="v1" fill="{a}">███</tspan>    </text>
+        <text x="56" y="121" class="art" xml:space="preserve">     <tspan class="v2" fill="{a}">███</tspan><tspan class="r1" fill="{r1}">▓░</tspan>           <tspan class="r1" fill="{r1}">░▓</tspan><tspan class="v2" fill="{a}">███</tspan>     </text>
+        <text x="56" y="136" class="art" xml:space="preserve">   <tspan class="r1" fill="{r0}">░▓</tspan> <tspan class="v2" fill="{a}">███</tspan>             <tspan class="v2" fill="{a}">███</tspan> <tspan class="r1" fill="{r0}">▓░</tspan>   </text>
+        <text x="56" y="151" class="art" xml:space="preserve">  <tspan class="r1" fill="{r1}">░▓</tspan>   <tspan class="v3" fill="{a}">███</tspan>           <tspan class="v3" fill="{a}">███</tspan>   <tspan class="r1" fill="{r1}">▓░</tspan>  </text>
+        <text x="56" y="166" class="art" xml:space="preserve">  <tspan class="r2" fill="{r2}">▒▓</tspan>    <tspan class="v3" fill="{a}">███</tspan>         <tspan class="v3" fill="{a}">███</tspan>    <tspan class="r2" fill="{r2}">▓▒</tspan>  </text>
+        <text x="56" y="181" class="art" xml:space="preserve">  <tspan class="r2" fill="{r2}">▒▓</tspan>     <tspan class="v4" fill="{a}">███</tspan>       <tspan class="v4" fill="{a}">███</tspan>     <tspan class="r2" fill="{r2}">▓▒</tspan>  </text>
+        <text x="56" y="196" class="art" xml:space="preserve">  <tspan class="r1" fill="{r1}">░▓</tspan>      <tspan class="v4" fill="{a}">███</tspan>     <tspan class="v4" fill="{a}">███</tspan>      <tspan class="r1" fill="{r1}">▓░</tspan>  </text>
+        <text x="56" y="211" class="art" xml:space="preserve">   <tspan class="r1" fill="{r0}">░▓</tspan>      <tspan class="v5" fill="{a}">███</tspan>   <tspan class="v5" fill="{a}">███</tspan>      <tspan class="r1" fill="{r0}">▓░</tspan>   </text>
+        <text x="56" y="226" class="art" xml:space="preserve">    <tspan class="r0" fill="{r0}">░▒▓</tspan>     <tspan class="v5" fill="{a}">███</tspan> <tspan class="v5" fill="{a}">███</tspan>     <tspan class="r0" fill="{r0}">▓▒░</tspan>    </text>
+        <text x="56" y="241" class="art" xml:space="preserve">      <tspan class="r0" fill="{r0}">░▒▓</tspan>    <tspan class="v6" fill="{a}">█████</tspan>    <tspan class="r0" fill="{r0}">▓▒░</tspan>      </text>
+        <text x="56" y="256" class="art" xml:space="preserve">          <tspan class="r2" fill="{r1}">░▒▓▓</tspan><tspan class="v6" fill="{a}">███</tspan><tspan class="r2" fill="{r1}">▓▓▒░</tspan>          </text>
+        <text x="56" y="271" class="art" xml:space="preserve">              <tspan class="v7" fill="{a2}">▀█▀</tspan>              </text>
+        <text x="56" y="285" class="art" xml:space="preserve">               <tspan class="v7" fill="{a2}">▀</tspan>               </text>
+      </g>
+
+      <g transform="translate(60, 304)">
+        {swatch_rects}
+      </g>
+    </g>
+
+    <line x1="316" y1="60" x2="316" y2="324" stroke="{t['inner_border']}" stroke-width="1" />
+
+    <g class="mono">
+      <text x="340" y="74" font-size="12" font-weight="700" fill="{t['text']}">projects<tspan fill="{a}">@</tspan>{esc(USERNAME)}</text>
+      <text x="874" y="74" text-anchor="end" font-size="10.5" fill="{t['dim']}"><tspan fill="{a}">★</tspan> {stats['total_stars']}  ·  {stats['public_repos']} repos</text>
+      <line x1="340" y1="86" x2="874" y2="86" stroke="{t['dash_border']}" stroke-width="1" stroke-dasharray="3 4" />
+
+{chr(10).join(rows_svg)}
+
+      <line x1="340" y1="316" x2="874" y2="316" stroke="{t['inner_border']}" stroke-width="1" />
+      <text x="340" y="332" font-size="10" fill="{t['faint']}">latest  <tspan fill="{t['text_sub']}">{esc(stats['latest_repo'])}</tspan></text>
+      <text x="874" y="332" text-anchor="end" font-size="10" fill="{t['faint']}">{shown} / {stats['public_repos']} shown  ·  {esc(stats['latest_date'])}</text>
+    </g>
   </g>
 
-  <rect x="468" y="48" width="412" height="148" rx="10" fill="{t['stage']}" stroke="{t['inner_border']}" stroke-width="1" />
-  <g clip-path="url(#asciiClip)">
-    <rect class="sweep" x="468" y="48" width="120" height="148" fill="url(#sweep)" />
-    <text x="486" y="72" class="art" fill="{t['faint']}" xml:space="preserve">┌──────────────────────────────┐  [pdf]</text>
-    <text x="486" y="88" class="art" fill="{t['muted']}" xml:space="preserve">│ <tspan fill="{t['text']}">page 01</tspan>   <tspan class="p1" fill="{t['accent']}">▄▄▄</tspan>  ink · shapes    │  <tspan fill="{t['dim']}">rtl ✓</tspan></text>
-    <text x="486" y="104" class="art" fill="{t['deep']}" xml:space="preserve">│ ──────────────────────────── │</text>
-    <text x="486" y="120" class="art" fill="{t['dim']}" xml:space="preserve">│   <tspan class="p2" fill="{t['accent_soft']}">╱╲</tspan>    ╭───────────╮        │  <tspan class="p1" fill="{t['accent']}">●</tspan> pen</text>
-    <text x="486" y="136" class="art" fill="{t['dim']}" xml:space="preserve">│  <tspan class="p2" fill="{t['accent']}">╱  ╲───╯</tspan>  <tspan fill="{t['text_sub']}">annotate</tspan> │        │  <tspan fill="{t['faint']}">○</tspan> box</text>
-    <text x="486" y="152" class="art" fill="{t['dim']}" xml:space="preserve">│      <tspan class="p3" fill="{t['accent_soft']}">╲____________╯</tspan> <tspan class="blink" fill="{t['accent']}">█</tspan>        │  <tspan fill="{t['faint']}">◇</tspan> note</text>
-    <text x="486" y="168" class="art" fill="{t['deep']}" xml:space="preserve">│  <tspan class="p1" fill="{t['faint']}">░░░░</tspan><tspan class="p2" fill="{t['muted']}">▒▒▒▒</tspan><tspan class="p3" fill="{t['accent']}">▓▓▓▓████</tspan>            │</text>
-    <text x="486" y="184" class="art" fill="{t['faint']}" xml:space="preserve">└──────────────────────────────┘  native</text>
-  </g>
-</svg>
-"""
-
-
-def render_bento_card(theme_name: str, repo: dict, slot: int) -> str:
-    t = THEMES[theme_name]
-    lines = wrap_lines(repo.get("description") or "", width=52, max_lines=2)
-    line1 = esc(lines[0])
-    line2 = esc(lines[1]) if len(lines) > 1 else ""
-    lang = repo.get("language") or "Repository"
-    stars = repo.get("stargazers_count", 0)
-    updated = esc(fmt_month_year(repo.get("pushed_at")))
-    dot_color = t["lang_palette"][(slot - 1) % len(t["lang_palette"])]
-    art_lines = "\n    ".join(ascii_art_for_repo(repo["name"], lang, t))
-
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="442" height="220" viewBox="0 0 442 220" fill="none">
-  <defs>
-    <clipPath id="stageClip">
-      <rect x="16" y="42" width="410" height="104" rx="9" />
-    </clipPath>
-    <linearGradient id="sweep" x1="0" y1="0" x2="1" y2="0">
-      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0" />
-      <stop offset="50%" stop-color="{t['accent']}" stop-opacity="{t['sweep_op']}" />
-      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="0" />
-    </linearGradient>
-  </defs>
-  <style><![CDATA[
-    .mono {{ font-family: {MONO_STACK}; }}
-    .art {{ font-family: {MONO_STACK}; font-size: 10.5px; white-space: pre; }}
-    .sweep {{ animation: sweepX 5.8s ease-in-out infinite; }}
-    .p1 {{ animation: pulseA 3.0s ease-in-out infinite; }}
-    .p2 {{ animation: pulseA 3.0s ease-in-out 0.65s infinite; }}
-    .p3 {{ animation: pulseA 3.0s ease-in-out 1.3s infinite; }}
-    .blink {{ animation: curBlink 1.1s step-end infinite; }}
-    @keyframes sweepX {{ 0%, 100% {{ transform: translateX(-110px); }} 50% {{ transform: translateX(420px); }} }}
-    @keyframes pulseA {{ 0%, 100% {{ opacity: 0.35; }} 50% {{ opacity: 1; }} }}
-    @keyframes curBlink {{ 0%, 49% {{ opacity: 1; }} 50%, 100% {{ opacity: 0; }} }}
-  ]]></style>
-  <rect x="0.5" y="0.5" width="441" height="219" rx="14" fill="{t['bg']}" stroke="{t['border']}" stroke-width="1" />
-  <line x1="1" y1="32" x2="441" y2="32" stroke="{t['inner_border']}" stroke-width="1" />
-  <circle cx="18" cy="16" r="3.2" fill="{t['accent']}" />
-  <circle cx="30" cy="16" r="3.2" fill="{t['chrome_dot']}" />
-  <circle cx="42" cy="16" r="3.2" fill="{t['chrome_dot']}" />
-  <text x="58" y="20" class="mono" font-size="11" font-weight="600" fill="{t['text']}">{esc(repo['name'])}</text>
-  <text x="424" y="20" text-anchor="end" class="mono" font-size="10.5" fill="{t['dim']}"><tspan fill="{t['accent']}">★</tspan> {stars}  ↗</text>
-
-  <rect x="16" y="42" width="410" height="104" rx="9" fill="{t['stage']}" stroke="{t['inner_border']}" stroke-width="1" />
-  <g clip-path="url(#stageClip)">
-    <rect class="sweep" x="16" y="42" width="100" height="104" fill="url(#sweep)" />
-    {art_lines}
-  </g>
-
-  <text x="18" y="168" class="mono" font-size="11" fill="{t['muted']}">{line1}</text>
-  <text x="18" y="184" class="mono" font-size="11" fill="{t['dim']}">{line2}</text>
-
-  <g class="mono" font-size="10.5">
-    <circle cx="22" cy="204" r="3.4" fill="{dot_color}" />
-    <text x="32" y="207.5" fill="{t['text_sub']}">{esc(lang)}</text>
-    <text x="424" y="207.5" text-anchor="end" fill="{t['faint']}">{updated}</text>
-  </g>
+  <rect x="0.5" y="0.5" width="899" height="345" rx="16" stroke="{t['border']}" stroke-width="1" />
 </svg>
 """
 
@@ -656,59 +620,28 @@ def render_langs(theme_name: str, lang_items: list[tuple[str, float]]) -> str:
 """
 
 
-def select_bento_projects(repos: list[dict]) -> tuple[dict, list[dict]]:
+def select_fetch_projects(repos: list[dict]) -> list[dict]:
     candidates = [
         r for r in repos
-        if not r.get("fork") and not r.get("archived") and r["name"].lower() not in EXCLUDED_FROM_BENTO
+        if not r.get("fork") and not r.get("archived") and r["name"].lower() not in EXCLUDED_FROM_FETCH
     ]
     if not candidates:
         candidates = [r for r in repos if not r.get("fork")]
 
+    selected: list[dict] = []
     flagship = next((r for r in candidates if r["name"].lower() == PINNED_FLAGSHIP.lower()), None)
-    if flagship is None:
-        flagship = max(candidates, key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at", "")))
+    if flagship is not None:
+        selected.append(flagship)
 
-    remaining = [r for r in candidates if r["name"] != flagship["name"]]
+    remaining = [r for r in candidates if r not in selected]
+    if remaining:
+        latest = max(remaining, key=lambda r: (r.get("created_at", ""), r.get("pushed_at", "")))
+        selected.append(latest)
+        remaining = [r for r in remaining if r["name"] != latest["name"]]
 
-    latest = max(remaining, key=lambda r: (r.get("created_at", ""), r.get("pushed_at", ""))) if remaining else None
-    others = [r for r in remaining if latest is None or r["name"] != latest["name"]]
-    others.sort(key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at", "")), reverse=True)
-
-    grid: list[dict] = []
-    if latest is not None:
-        grid.append(latest)
-    grid.extend(others[:3])
-    return flagship, grid[:4]
-
-
-def build_bento_markdown(flagship: dict, grid: list[dict]) -> str:
-    def pic(prefix: str, alt: str, width: str) -> str:
-        return (
-            f'<picture>'
-            f'<source media="(prefers-color-scheme: dark)" srcset="./assets/{prefix}-dark.svg" />'
-            f'<source media="(prefers-color-scheme: light)" srcset="./assets/{prefix}-light.svg" />'
-            f'<img alt="{esc(alt)}" src="./assets/{prefix}-dark.svg" width="{width}" />'
-            f'</picture>'
-        )
-
-    lines = [
-        '<p align="center">',
-        f'  <a href="{flagship["html_url"]}">{pic("project-featured", flagship["name"], "100%")}</a>',
-        '</p>',
-    ]
-
-    for row_start in (0, 2):
-        row = grid[row_start : row_start + 2]
-        if not row:
-            continue
-        lines.append('<p align="center">')
-        row_links = []
-        for idx, repo in enumerate(row, start=row_start + 1):
-            row_links.append(f'  <a href="{repo["html_url"]}">{pic(f"project-{idx}", repo["name"], "49.2%")}</a>')
-        lines.append("\n".join(row_links))
-        lines.append('</p>')
-
-    return "\n".join(lines)
+    remaining.sort(key=lambda r: (r.get("stargazers_count", 0), r.get("pushed_at", "")), reverse=True)
+    selected.extend(remaining[: max(0, 5 - len(selected))])
+    return selected[:5]
 
 
 def build_archive_markdown(repos: list[dict]) -> str:
@@ -740,6 +673,9 @@ def replace_section(content: str, marker: str, replacement: str) -> str:
 
 def main() -> None:
     ASSETS.mkdir(parents=True, exist_ok=True)
+    for stale in ASSETS.glob("project-*.svg"):
+        stale.unlink(missing_ok=True)
+
     user = gh_get(f"/users/{USERNAME}")
     repos = gh_get(f"/users/{USERNAME}/repos?per_page=100&type=owner&sort=pushed")
 
@@ -783,24 +719,18 @@ def main() -> None:
     if not top_langs:
         top_langs = [("TypeScript", 50.0), ("Python", 50.0)]
 
-    flagship, grid = select_bento_projects(repos)
+    featured_projects = select_fetch_projects(repos)
 
     for theme_name in ("dark", "light"):
         (ASSETS / f"hero-{theme_name}.svg").write_text(render_hero(theme_name, stats), encoding="utf-8")
+        (ASSETS / f"projects-fetch-{theme_name}.svg").write_text(
+            render_projects_fetch(theme_name, featured_projects, stats), encoding="utf-8"
+        )
         (ASSETS / f"stats-{theme_name}.svg").write_text(render_stats(theme_name, stats), encoding="utf-8")
         (ASSETS / f"langs-{theme_name}.svg").write_text(render_langs(theme_name, top_langs), encoding="utf-8")
-        (ASSETS / f"project-featured-{theme_name}.svg").write_text(
-            render_featured_card(theme_name, flagship), encoding="utf-8"
-        )
-        for idx, repo in enumerate(grid, start=1):
-            (ASSETS / f"project-{idx}-{theme_name}.svg").write_text(
-                render_bento_card(theme_name, repo, slot=idx),
-                encoding="utf-8",
-            )
 
     if README.exists():
         md = README.read_text(encoding="utf-8")
-        md = replace_section(md, "BENTO", build_bento_markdown(flagship, grid))
         md = replace_section(md, "ARCHIVE", build_archive_markdown(repos))
         README.write_text(md, encoding="utf-8")
 

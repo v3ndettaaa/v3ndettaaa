@@ -1,0 +1,149 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="346" viewBox="0 0 900 346" fill="none">
+  <defs>
+    <clipPath id="panelClip">
+      <rect x="0.5" y="0.5" width="899" height="345" rx="16" />
+    </clipPath>
+    <clipPath id="asciiPaneClip">
+      <rect x="18" y="54" width="292" height="274" rx="10" />
+    </clipPath>
+    <radialGradient id="asciiAura" cx="50%" cy="46%" r="50%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.14" />
+      <stop offset="55%" stop-color="#FDA4AF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#FAFAFA" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BE123C" stop-opacity="0" />
+      <stop offset="50%" stop-color="#E11D48" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#BE123C" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="scanLine" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BE123C" stop-opacity="0" />
+      <stop offset="50%" stop-color="#BE123C" stop-opacity="0.045" />
+      <stop offset="100%" stop-color="#BE123C" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <style><![CDATA[
+    .mono { font-family: 'Geist Mono', 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', ui-monospace, Menlo, Consolas, monospace; }
+    .art { font-family: 'Geist Mono', 'JetBrains Mono', 'Fira Code', 'SF Mono', ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; white-space: pre; }
+    .aura { transform-box: fill-box; transform-origin: center; animation: auraBreath 5.5s ease-in-out infinite; }
+    .sheen { animation: sheenMove 6.4s ease-in-out infinite; }
+    .scan { animation: scanDown 8.5s ease-in-out infinite; }
+    .cursor { animation: curBlink 1.1s step-end infinite; }
+
+    .v0 { animation: vWave 4.2s ease-in-out 0.00s infinite; }
+    .v1 { animation: vWave 4.2s ease-in-out 0.16s infinite; }
+    .v2 { animation: vWave 4.2s ease-in-out 0.32s infinite; }
+    .v3 { animation: vWave 4.2s ease-in-out 0.48s infinite; }
+    .v4 { animation: vWave 4.2s ease-in-out 0.64s infinite; }
+    .v5 { animation: vWave 4.2s ease-in-out 0.80s infinite; }
+    .v6 { animation: vWave 4.2s ease-in-out 0.96s infinite; }
+    .v7 { animation: vWave 4.2s ease-in-out 1.12s infinite; }
+
+    .r0 { animation: ringWave 5.4s ease-in-out 0.0s infinite; }
+    .r1 { animation: ringWave 5.4s ease-in-out 0.9s infinite; }
+    .r2 { animation: ringWave 5.4s ease-in-out 1.8s infinite; }
+
+    .m1 { animation: markerPulse 3.6s ease-in-out 0.0s infinite; }
+    .m2 { animation: markerPulse 3.6s ease-in-out 0.45s infinite; }
+    .m3 { animation: markerPulse 3.6s ease-in-out 0.90s infinite; }
+    .m4 { animation: markerPulse 3.6s ease-in-out 1.35s infinite; }
+    .m5 { animation: markerPulse 3.6s ease-in-out 1.80s infinite; }
+
+    @keyframes auraBreath { 0%, 100% { transform: scale(0.92); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 1; } }
+    @keyframes sheenMove { 0%, 100% { transform: translateX(-140px); opacity: 0.4; } 50% { transform: translateX(310px); opacity: 0.95; } }
+    @keyframes scanDown { 0%, 100% { transform: translateY(-40px); } 50% { transform: translateY(350px); } }
+    @keyframes curBlink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @keyframes vWave { 0%, 100% { fill: #BE123C; opacity: 0.82; } 45% { fill: #E11D48; opacity: 1; } }
+    @keyframes ringWave { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.9; } }
+    @keyframes markerPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 1; } }
+  ]]></style>
+
+  <rect x="0.5" y="0.5" width="899" height="345" rx="16" fill="#FAFAFA" />
+
+  <g clip-path="url(#panelClip)">
+    <rect class="scan" x="0" y="0" width="900" height="34" fill="url(#scanLine)" />
+
+    <text x="26" y="30" class="mono" font-size="11.5" fill="#71717A"><tspan fill="#BE123C" font-weight="700">v3ndettaaa</tspan><tspan fill="#A1A1AA">@</tspan><tspan fill="#18181B">arch</tspan>  <tspan fill="#A1A1AA">~</tspan>  <tspan fill="#BE123C">&gt;</tspan> <tspan fill="#09090B">fastfetch --projects</tspan><tspan class="cursor" fill="#BE123C"> █</tspan></text>
+    <text x="874" y="30" text-anchor="end" class="mono" font-size="10.5" fill="#71717A">github · live</text>
+    <line x1="20" y1="44" x2="880" y2="44" stroke="#E4E4E7" stroke-width="1" />
+
+    <g clip-path="url(#asciiPaneClip)">
+      <circle class="aura" cx="164" cy="176" r="118" fill="url(#asciiAura)" />
+      <rect class="sheen" x="18" y="54" width="96" height="274" fill="url(#sheenGrad)" />
+
+      <g>
+        <text x="56" y="76"  class="art" xml:space="preserve">  <tspan class="v0" fill="#BE123C">▀███</tspan>                   <tspan class="v0" fill="#BE123C">███▀</tspan>  </text>
+        <text x="56" y="91"  class="art" xml:space="preserve">   <tspan class="v1" fill="#BE123C">███</tspan>     <tspan class="r0" fill="#71717A">░▒▓▓▓▓▓▒░</tspan>     <tspan class="v1" fill="#BE123C">███</tspan>   </text>
+        <text x="56" y="106" class="art" xml:space="preserve">    <tspan class="v1" fill="#BE123C">███</tspan>  <tspan class="r0" fill="#71717A">░▒▓</tspan>       <tspan class="r0" fill="#71717A">▓▒░</tspan>  <tspan class="v1" fill="#BE123C">███</tspan>    </text>
+        <text x="56" y="121" class="art" xml:space="preserve">     <tspan class="v2" fill="#BE123C">███</tspan><tspan class="r1" fill="#52525B">▓░</tspan>           <tspan class="r1" fill="#52525B">░▓</tspan><tspan class="v2" fill="#BE123C">███</tspan>     </text>
+        <text x="56" y="136" class="art" xml:space="preserve">   <tspan class="r1" fill="#71717A">░▓</tspan> <tspan class="v2" fill="#BE123C">███</tspan>             <tspan class="v2" fill="#BE123C">███</tspan> <tspan class="r1" fill="#71717A">▓░</tspan>   </text>
+        <text x="56" y="151" class="art" xml:space="preserve">  <tspan class="r1" fill="#52525B">░▓</tspan>   <tspan class="v3" fill="#BE123C">███</tspan>           <tspan class="v3" fill="#BE123C">███</tspan>   <tspan class="r1" fill="#52525B">▓░</tspan>  </text>
+        <text x="56" y="166" class="art" xml:space="preserve">  <tspan class="r2" fill="#27272A">▒▓</tspan>    <tspan class="v3" fill="#BE123C">███</tspan>         <tspan class="v3" fill="#BE123C">███</tspan>    <tspan class="r2" fill="#27272A">▓▒</tspan>  </text>
+        <text x="56" y="181" class="art" xml:space="preserve">  <tspan class="r2" fill="#27272A">▒▓</tspan>     <tspan class="v4" fill="#BE123C">███</tspan>       <tspan class="v4" fill="#BE123C">███</tspan>     <tspan class="r2" fill="#27272A">▓▒</tspan>  </text>
+        <text x="56" y="196" class="art" xml:space="preserve">  <tspan class="r1" fill="#52525B">░▓</tspan>      <tspan class="v4" fill="#BE123C">███</tspan>     <tspan class="v4" fill="#BE123C">███</tspan>      <tspan class="r1" fill="#52525B">▓░</tspan>  </text>
+        <text x="56" y="211" class="art" xml:space="preserve">   <tspan class="r1" fill="#71717A">░▓</tspan>      <tspan class="v5" fill="#BE123C">███</tspan>   <tspan class="v5" fill="#BE123C">███</tspan>      <tspan class="r1" fill="#71717A">▓░</tspan>   </text>
+        <text x="56" y="226" class="art" xml:space="preserve">    <tspan class="r0" fill="#71717A">░▒▓</tspan>     <tspan class="v5" fill="#BE123C">███</tspan> <tspan class="v5" fill="#BE123C">███</tspan>     <tspan class="r0" fill="#71717A">▓▒░</tspan>    </text>
+        <text x="56" y="241" class="art" xml:space="preserve">      <tspan class="r0" fill="#71717A">░▒▓</tspan>    <tspan class="v6" fill="#BE123C">█████</tspan>    <tspan class="r0" fill="#71717A">▓▒░</tspan>      </text>
+        <text x="56" y="256" class="art" xml:space="preserve">          <tspan class="r2" fill="#52525B">░▒▓▓</tspan><tspan class="v6" fill="#BE123C">███</tspan><tspan class="r2" fill="#52525B">▓▓▒░</tspan>          </text>
+        <text x="56" y="271" class="art" xml:space="preserve">              <tspan class="v7" fill="#E11D48">▀█▀</tspan>              </text>
+        <text x="56" y="285" class="art" xml:space="preserve">               <tspan class="v7" fill="#E11D48">▀</tspan>               </text>
+      </g>
+
+      <g transform="translate(60, 304)">
+        <rect x="0"   y="0" width="22" height="9" rx="2.5" fill="#E4E4E7" />
+        <rect x="26"  y="0" width="22" height="9" rx="2.5" fill="#A1A1AA" />
+        <rect x="52"  y="0" width="22" height="9" rx="2.5" fill="#52525B" />
+        <rect x="78"  y="0" width="22" height="9" rx="2.5" fill="#27272A" />
+        <rect x="104" y="0" width="22" height="9" rx="2.5" fill="#09090B" />
+        <rect x="130" y="0" width="22" height="9" rx="2.5" fill="#881337" />
+        <rect x="156" y="0" width="22" height="9" rx="2.5" fill="#BE123C" />
+        <rect x="182" y="0" width="22" height="9" rx="2.5" fill="#E11D48" />
+      </g>
+    </g>
+
+    <line x1="316" y1="60" x2="316" y2="324" stroke="#E4E4E7" stroke-width="1" />
+
+    <g class="mono">
+      <text x="340" y="74" font-size="12" font-weight="700" fill="#09090B">projects<tspan fill="#BE123C">@</tspan>v3ndettaaa</text>
+      <text x="874" y="74" text-anchor="end" font-size="10.5" fill="#71717A"><tspan fill="#BE123C">★</tspan> 47  ·  14 repos</text>
+      <line x1="340" y1="86" x2="874" y2="86" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3 4" />
+
+      <text x="340" y="111" font-size="12.5" font-weight="700" fill="#09090B"><tspan class="m1" fill="#BE123C">▸</tspan> veditor</text>
+      <text x="534" y="111" font-size="10.5" fill="#71717A">TypeScript</text>
+      <text x="794" y="111" text-anchor="end" font-size="10.5" fill="#27272A"><tspan fill="#BE123C">★</tspan> 20</text>
+      <text x="874" y="111" text-anchor="end" font-size="10.5" fill="#71717A">Nov 2026</text>
+      <text x="356" y="128" font-size="10.5" fill="#52525B"><tspan fill="#A1A1AA">└─</tspan> A fast, private PDF editor &amp; annotator with RTL/Persian support…</text>
+
+      <text x="340" y="155" font-size="12.5" font-weight="700" fill="#09090B"><tspan class="m2" fill="#BE123C">▸</tspan> vmd</text>
+      <text x="534" y="155" font-size="10.5" fill="#71717A">TypeScript</text>
+      <text x="794" y="155" text-anchor="end" font-size="10.5" fill="#27272A"><tspan fill="#BE123C">★</tspan> 0</text>
+      <text x="874" y="155" text-anchor="end" font-size="10.5" fill="#71717A">Nov 2026</text>
+      <text x="356" y="172" font-size="10.5" fill="#52525B"><tspan fill="#A1A1AA">└─</tspan> An offline-first Markdown editor and reading workspace for Linux…</text>
+
+      <text x="340" y="199" font-size="12.5" font-weight="700" fill="#09090B"><tspan class="m3" fill="#BE123C">▸</tspan> HaveAll</text>
+      <text x="534" y="199" font-size="10.5" fill="#71717A">Python</text>
+      <text x="794" y="199" text-anchor="end" font-size="10.5" fill="#27272A"><tspan fill="#BE123C">★</tspan> 19</text>
+      <text x="874" y="199" text-anchor="end" font-size="10.5" fill="#71717A">Jun 2026</text>
+      <text x="356" y="216" font-size="10.5" fill="#52525B"><tspan fill="#A1A1AA">└─</tspan> have it all!</text>
+
+      <text x="340" y="243" font-size="12.5" font-weight="700" fill="#09090B"><tspan class="m4" fill="#BE123C">▸</tspan> GetRidOfThem</text>
+      <text x="534" y="243" font-size="10.5" fill="#71717A">JavaScript</text>
+      <text x="794" y="243" text-anchor="end" font-size="10.5" fill="#27272A"><tspan fill="#BE123C">★</tspan> 3</text>
+      <text x="874" y="243" text-anchor="end" font-size="10.5" fill="#71717A">Aug 2026</text>
+      <text x="356" y="260" font-size="10.5" fill="#52525B"><tspan fill="#A1A1AA">└─</tspan> a simple way to have your mental health</text>
+
+      <text x="340" y="287" font-size="12.5" font-weight="700" fill="#09090B"><tspan class="m5" fill="#BE123C">▸</tspan> Konkur-Helper</text>
+      <text x="534" y="287" font-size="10.5" fill="#71717A">Kotlin</text>
+      <text x="794" y="287" text-anchor="end" font-size="10.5" fill="#27272A"><tspan fill="#BE123C">★</tspan> 2</text>
+      <text x="874" y="287" text-anchor="end" font-size="10.5" fill="#71717A">Jul 2026</text>
+      <text x="356" y="304" font-size="10.5" fill="#52525B"><tspan fill="#A1A1AA">└─</tspan> a simple maze planner for education</text>
+
+      <line x1="340" y1="316" x2="874" y2="316" stroke="#E4E4E7" stroke-width="1" />
+      <text x="340" y="332" font-size="10" fill="#71717A">latest  <tspan fill="#27272A">veditor</tspan></text>
+      <text x="874" y="332" text-anchor="end" font-size="10" fill="#71717A">5 / 14 shown  ·  2026-11-29</text>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="899" height="345" rx="16" stroke="#E4E4E7" stroke-width="1" />
+</svg>
