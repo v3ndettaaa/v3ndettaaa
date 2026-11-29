@@ -9,9 +9,9 @@
 <p align="center">
   <a href="https://github.com/v3ndettaaa?tab=repositories">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-fetch-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/projects-fetch-light.svg" />
-      <img alt="fastfetch --projects" src="./assets/projects-fetch-dark.svg" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg" />
+      <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg" />
+      <img alt="Projects" src="./assets/projects-dark.svg" width="100%" />
     </picture>
   </a>
 </p>
@@ -42,12 +42,12 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
-    <img alt="stats" src="./assets/stats-dark.svg" width="49.2%" />
+    <img alt="Overview" src="./assets/stats-dark.svg" width="49.2%" />
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/langs-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/langs-light.svg" />
-    <img alt="languages" src="./assets/langs-dark.svg" width="49.2%" />
+    <img alt="Languages" src="./assets/langs-dark.svg" width="49.2%" />
   </picture>
 </p>
 
@@ -55,10 +55,10 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
     <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-    <img alt="stack" src="./assets/stack-dark.svg" width="100%" />
+    <img alt="Stack" src="./assets/stack-dark.svg" width="100%" />
   </picture>
 </p>
 
 <p align="center">
-  <img alt="contributions" src="https://raw.githubusercontent.com/v3ndettaaa/v3ndettaaa/snake-output/snake.svg" width="100%" />
+  <img alt="Contributions" src="https://raw.githubusercontent.com/v3ndettaaa/v3ndettaaa/snake-output/snake.svg" width="100%" />
 </p>

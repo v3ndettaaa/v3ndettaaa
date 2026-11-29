@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="356" viewBox="0 0 900 356" fill="none">
+  <defs>
+    <clipPath id="panelClip">
+      <rect x="0.5" y="0.5" width="899" height="355" rx="16" />
+    </clipPath>
+    <clipPath id="leftClip">
+      <rect x="1" y="1" width="286" height="354" />
+    </clipPath>
+    <radialGradient id="vAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#E11D48" stop-opacity="0.14" />
+      <stop offset="55%" stop-color="#FDA4AF" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#FAFAFA" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="sheenGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#BE123C" stop-opacity="0" />
+      <stop offset="50%" stop-color="#E11D48" stop-opacity="0.09" />
+      <stop offset="100%" stop-color="#BE123C" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <style><![CDATA[
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
+    .mono { font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; }
+    .art { font-family: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace; font-size: 11.2px; white-space: pre; }
+
+    .aura { transform-box: fill-box; transform-origin: center; animation: auraBreath 6s ease-in-out infinite; }
+    .sheen { animation: sheenSlide 7s ease-in-out infinite; }
+
+    .v0 { animation: vWave 4.2s ease-in-out 0.00s infinite; }
+    .v1 { animation: vWave 4.2s ease-in-out 0.16s infinite; }
+    .v2 { animation: vWave 4.2s ease-in-out 0.32s infinite; }
+    .v3 { animation: vWave 4.2s ease-in-out 0.48s infinite; }
+    .v4 { animation: vWave 4.2s ease-in-out 0.64s infinite; }
+    .v5 { animation: vWave 4.2s ease-in-out 0.80s infinite; }
+    .v6 { animation: vWave 4.2s ease-in-out 0.96s infinite; }
+    .v7 { animation: vWave 4.2s ease-in-out 1.12s infinite; }
+
+    .r0 { animation: ringWave 5.4s ease-in-out 0.0s infinite; }
+    .r1 { animation: ringWave 5.4s ease-in-out 0.9s infinite; }
+    .r2 { animation: ringWave 5.4s ease-in-out 1.8s infinite; }
+
+    .d1 { animation: dotPulse 3.6s ease-in-out 0.00s infinite; }
+    .d2 { animation: dotPulse 3.6s ease-in-out 0.45s infinite; }
+    .d3 { animation: dotPulse 3.6s ease-in-out 0.90s infinite; }
+    .d4 { animation: dotPulse 3.6s ease-in-out 1.35s infinite; }
+    .d5 { animation: dotPulse 3.6s ease-in-out 1.80s infinite; }
+
+    @keyframes auraBreath { 0%, 100% { transform: scale(0.92); opacity: 0.7; } 50% { transform: scale(1.08); opacity: 1; } }
+    @keyframes sheenSlide { 0%, 100% { transform: translateX(-140px); opacity: 0.35; } 50% { transform: translateX(300px); opacity: 0.95; } }
+    @keyframes vWave { 0%, 100% { fill: #BE123C; opacity: 0.84; } 45% { fill: #E11D48; opacity: 1; } }
+    @keyframes ringWave { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.9; } }
+    @keyframes dotPulse { 0%, 100% { opacity: 0.4; } 50% { opacity: 1; } }
+  ]]></style>
+
+  <rect x="0.5" y="0.5" width="899" height="355" rx="16" fill="#FAFAFA" />
+
+  <g clip-path="url(#panelClip)">
+    <g clip-path="url(#leftClip)">
+      <circle class="aura" cx="144" cy="178" r="118" fill="url(#vAura)" />
+      <rect class="sheen" x="0" y="0" width="96" height="356" fill="url(#sheenGrad)" />
+
+      <g text-anchor="middle">
+        <text x="144" y="79"  class="art" xml:space="preserve"><tspan class="v0" fill="#BE123C">▀███</tspan>                 <tspan class="v0" fill="#BE123C">███▀</tspan></text>
+        <text x="144" y="94"  class="art" xml:space="preserve"><tspan class="v1" fill="#BE123C">███</tspan>    <tspan class="r0" fill="#71717A">░▒▓▓▓▓▓▒░</tspan>    <tspan class="v1" fill="#BE123C">███</tspan></text>
+        <text x="144" y="109" class="art" xml:space="preserve"><tspan class="v1" fill="#BE123C">███</tspan> <tspan class="r0" fill="#71717A">░▒▓</tspan>       <tspan class="r0" fill="#71717A">▓▒░</tspan> <tspan class="v1" fill="#BE123C">███</tspan></text>
+        <text x="144" y="124" class="art" xml:space="preserve"><tspan class="v2" fill="#BE123C">███</tspan><tspan class="r1" fill="#52525B">▓░</tspan>         <tspan class="r1" fill="#52525B">░▓</tspan><tspan class="v2" fill="#BE123C">███</tspan></text>
+        <text x="144" y="139" class="art" xml:space="preserve"><tspan class="r1" fill="#71717A">░▓</tspan> <tspan class="v2" fill="#BE123C">███</tspan>           <tspan class="v2" fill="#BE123C">███</tspan> <tspan class="r1" fill="#71717A">▓░</tspan></text>
+        <text x="144" y="154" class="art" xml:space="preserve"><tspan class="r1" fill="#52525B">░▓</tspan>   <tspan class="v3" fill="#BE123C">███</tspan>         <tspan class="v3" fill="#BE123C">███</tspan>   <tspan class="r1" fill="#52525B">▓░</tspan></text>
+        <text x="144" y="169" class="art" xml:space="preserve"><tspan class="r2" fill="#27272A">▒▓</tspan>    <tspan class="v3" fill="#BE123C">███</tspan>       <tspan class="v3" fill="#BE123C">███</tspan>    <tspan class="r2" fill="#27272A">▓▒</tspan></text>
+        <text x="144" y="184" class="art" xml:space="preserve"><tspan class="r2" fill="#27272A">▒▓</tspan>     <tspan class="v4" fill="#BE123C">███</tspan>     <tspan class="v4" fill="#BE123C">███</tspan>     <tspan class="r2" fill="#27272A">▓▒</tspan></text>
+        <text x="144" y="199" class="art" xml:space="preserve"><tspan class="r1" fill="#52525B">░▓</tspan>      <tspan class="v4" fill="#BE123C">███</tspan>   <tspan class="v4" fill="#BE123C">███</tspan>      <tspan class="r1" fill="#52525B">▓░</tspan></text>
+        <text x="144" y="214" class="art" xml:space="preserve"><tspan class="r1" fill="#71717A">░▓</tspan>      <tspan class="v5" fill="#BE123C">███</tspan> <tspan class="v5" fill="#BE123C">███</tspan>      <tspan class="r1" fill="#71717A">▓░</tspan></text>
+        <text x="144" y="229" class="art" xml:space="preserve"><tspan class="r0" fill="#71717A">░▒▓</tspan>     <tspan class="v5" fill="#BE123C">█████</tspan>     <tspan class="r0" fill="#71717A">▓▒░</tspan></text>
+        <text x="144" y="244" class="art" xml:space="preserve"><tspan class="r0" fill="#71717A">░▒▓</tspan>    <tspan class="v6" fill="#BE123C">███</tspan>    <tspan class="r0" fill="#71717A">▓▒░</tspan></text>
+        <text x="144" y="259" class="art" xml:space="preserve"><tspan class="r2" fill="#52525B">░▒▓▓</tspan><tspan class="v6" fill="#BE123C">███</tspan><tspan class="r2" fill="#52525B">▓▓▒░</tspan></text>
+        <text x="144" y="274" class="art" xml:space="preserve"><tspan class="v7" fill="#E11D48">▀█▀</tspan></text>
+        <text x="144" y="289" class="art" xml:space="preserve"><tspan class="v7" fill="#E11D48">▀</tspan></text>
+      </g>
+    </g>
+
+    <line x1="288" y1="24" x2="288" y2="332" stroke="#E4E4E7" stroke-width="1" />
+
+    <g class="sans">
+      <text x="320" y="34" font-size="10" font-weight="600" fill="#71717A" letter-spacing="1.8">PROJECTS</text>
+      <text x="868" y="34" text-anchor="end" font-size="11" font-weight="500" fill="#71717A">5 of 14</text>
+      <line x1="320" y1="50" x2="868" y2="50" stroke="#E4E4E7" stroke-width="1" />
+
+      <rect class="d1" x="320" y="64" width="2.5" height="30" rx="1.25" fill="#BE123C" />
+      <text x="334" y="75" font-size="14.5" font-weight="600" fill="#09090B" letter-spacing="-0.2">veditor</text>
+      <text x="334" y="93" font-size="11.5" font-weight="400" fill="#52525B">Fast, private PDF editor &amp; annotator with RTL/Persian support</text>
+      <circle cx="722" cy="79" r="3" fill="#BE123C" />
+      <text x="732" y="83" font-size="11.5" font-weight="500" fill="#52525B">TypeScript</text>
+      <text x="868" y="83" text-anchor="end" class="mono" font-size="11.5" fill="#18181B"><tspan fill="#BE123C">★</tspan> 20</text>
+      <line x1="320" y1="107" x2="868" y2="107" stroke="#EFEFF2" stroke-width="1" />
+
+      <circle class="d2" cx="322" cy="136" r="2.2" fill="#BE123C" />
+      <text x="334" y="132" font-size="14.5" font-weight="600" fill="#09090B" letter-spacing="-0.2">vmd</text>
+      <text x="334" y="150" font-size="11.5" font-weight="400" fill="#52525B">Offline-first Markdown editor and reading workspace for Linux</text>
+      <circle cx="722" cy="136" r="3" fill="#BE123C" />
+      <text x="732" y="140" font-size="11.5" font-weight="500" fill="#52525B">TypeScript</text>
+      <text x="868" y="140" text-anchor="end" class="mono" font-size="11.5" fill="#71717A"><tspan fill="#BE123C">★</tspan> 0</text>
+      <line x1="320" y1="164" x2="868" y2="164" stroke="#EFEFF2" stroke-width="1" />
+
+      <circle class="d3" cx="322" cy="193" r="2.2" fill="#A1A1AA" />
+      <text x="334" y="189" font-size="14.5" font-weight="600" fill="#09090B" letter-spacing="-0.2">HaveAll</text>
+      <text x="334" y="207" font-size="11.5" font-weight="400" fill="#52525B">have it all!</text>
+      <circle cx="722" cy="193" r="3" fill="#18181B" />
+      <text x="732" y="197" font-size="11.5" font-weight="500" fill="#52525B">Python</text>
+      <text x="868" y="197" text-anchor="end" class="mono" font-size="11.5" fill="#18181B"><tspan fill="#BE123C">★</tspan> 19</text>
+      <line x1="320" y1="221" x2="868" y2="221" stroke="#EFEFF2" stroke-width="1" />
+
+      <circle class="d4" cx="322" cy="250" r="2.2" fill="#A1A1AA" />
+      <text x="334" y="246" font-size="14.5" font-weight="600" fill="#09090B" letter-spacing="-0.2">GetRidOfThem</text>
+      <text x="334" y="264" font-size="11.5" font-weight="400" fill="#52525B">a simple way to have your mental health</text>
+      <circle cx="722" cy="250" r="3" fill="#52525B" />
+      <text x="732" y="254" font-size="11.5" font-weight="500" fill="#52525B">JavaScript</text>
+      <text x="868" y="254" text-anchor="end" class="mono" font-size="11.5" fill="#18181B"><tspan fill="#BE123C">★</tspan> 3</text>
+      <line x1="320" y1="278" x2="868" y2="278" stroke="#EFEFF2" stroke-width="1" />
+
+      <circle class="d5" cx="322" cy="307" r="2.2" fill="#A1A1AA" />
+      <text x="334" y="303" font-size="14.5" font-weight="600" fill="#09090B" letter-spacing="-0.2">Konkur-Helper</text>
+      <text x="334" y="321" font-size="11.5" font-weight="400" fill="#52525B">a simple maze planner for education</text>
+      <circle cx="722" cy="307" r="3" fill="#71717A" />
+      <text x="732" y="311" font-size="11.5" font-weight="500" fill="#52525B">Kotlin</text>
+      <text x="868" y="311" text-anchor="end" class="mono" font-size="11.5" fill="#18181B"><tspan fill="#BE123C">★</tspan> 2</text>
+    </g>
+  </g>
+
+  <rect x="0.5" y="0.5" width="899" height="355" rx="16" stroke="#E4E4E7" stroke-width="1" />
+</svg>

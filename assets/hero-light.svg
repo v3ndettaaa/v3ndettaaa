@@ -39,7 +39,7 @@
   </defs>
 
   <style><![CDATA[
-    .mono { font-family: 'Geist Mono', 'JetBrains Mono', 'Fira Code', 'SF Mono', 'Cascadia Code', ui-monospace, Menlo, Consolas, monospace; }
+    .sans { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; }
     .aura { transform-box: fill-box; transform-origin: center; animation: auraPulse 6s ease-in-out infinite; }
     .ring-cw { transform-box: fill-box; transform-origin: center; animation: spinCW 44s linear infinite; }
     .ring-ccw { transform-box: fill-box; transform-origin: center; animation: spinCCW 26s linear infinite; }
@@ -76,7 +76,6 @@
 
     <g id="bg-motion">
       <circle class="aura" cx="450" cy="150" r="160" fill="url(#crimsonAura)" />
-
       <g stroke="#E4E4E7" stroke-width="1">
         <path d="M 0 82 L 220 82 L 258 120 L 380 120" />
         <path d="M 0 150 L 350 150" />
@@ -85,7 +84,6 @@
         <path d="M 900 150 L 550 150" />
         <path d="M 900 218 L 680 218 L 642 180 L 520 180" />
       </g>
-
       <g stroke-linecap="round">
         <path class="trace-a" d="M 0 82 L 220 82 L 258 120 L 380 120" stroke="#BE123C" stroke-width="1.5" />
         <path class="trace-b" d="M 0 150 L 350 150" stroke="#E11D48" stroke-width="1.2" stroke-opacity="0.55" />
@@ -94,14 +92,11 @@
         <path class="trace-b" d="M 900 150 L 550 150" stroke="#E11D48" stroke-width="1.2" stroke-opacity="0.55" />
         <path class="trace-c" d="M 900 218 L 680 218 L 642 180 L 520 180" stroke="#BE123C" stroke-width="1.5" />
       </g>
-
       <circle class="ripple-1" cx="450" cy="150" r="106" stroke="#BE123C" stroke-width="1" stroke-opacity="0.35" />
       <circle class="ripple-2" cx="450" cy="150" r="106" stroke="#E11D48" stroke-width="0.9" stroke-opacity="0.28" />
-
       <circle class="ring-cw" cx="450" cy="150" r="126" stroke="#D4D4D8" stroke-width="1" stroke-dasharray="3 9" />
       <circle class="ring-ccw" cx="450" cy="150" r="110" stroke="#BE123C" stroke-width="1.4" stroke-opacity="0.52" stroke-dasharray="42 54 14 68 28 60" stroke-linecap="round" />
       <circle class="ring-cw" cx="450" cy="150" r="94" stroke="#A1A1AA" stroke-width="0.8" stroke-dasharray="16 24" />
-
       <g>
         <circle class="ember e1" cx="372" cy="172" r="1.6" fill="#BE123C" />
         <circle class="ember e2" cx="400" cy="196" r="1.2" fill="#18181B" fill-opacity="0.45" />
@@ -112,57 +107,45 @@
         <rect class="ember e7" x="388" y="160" width="1.2" height="14" rx="0.6" fill="#BE123C" fill-opacity="0.4" />
         <rect class="ember e8" x="514" y="156" width="1.2" height="16" rx="0.6" fill="#E11D48" fill-opacity="0.38" />
       </g>
-
       <rect class="scan-beam" x="0" y="0" width="900" height="44" fill="url(#scanGrad)" />
     </g>
 
-    <!-- Sculpted Guy Fawkes / V Mask -->
     <g class="mask-float" filter="url(#maskShadow)">
       <g transform="translate(450, 150) scale(1.0)">
         <g clip-path="url(#maskClip)">
           <path d="M 0,-100 C 28,-100 52,-95 62,-82 C 70,-68 71,-42 74,-12 C 76,14 68,42 54,67 C 39,90 18,104 0,105 C -18,104 -39,90 -54,67 C -68,42 -76,14 -74,-12 C -71,-42 -70,-68 -62,-82 C -52,-95 -28,-100 0,-100 Z" fill="url(#porcelainBase)" />
           <rect x="-80" y="-110" width="160" height="220" fill="url(#maskRimShadow)" />
-
           <ellipse cx="0" cy="-78" rx="34" ry="12" fill="url(#cheekGloss)" />
           <ellipse cx="-44" cy="10" rx="20" ry="13" fill="url(#cheekGloss)" />
           <ellipse cx="44" cy="10" rx="20" ry="13" fill="url(#cheekGloss)" />
           <ellipse cx="0" cy="52" rx="19" ry="5" fill="#FFFFFF" fill-opacity="0.7" />
-
           <path d="M -60,-34 C -48,-50 -24,-49 -10,-32 C -24,-38 -46,-39 -58,-27 Z" fill="#000000" fill-opacity="0.09" />
           <path d="M 60,-34 C 48,-50 24,-49 10,-32 C 24,-38 46,-39 58,-27 Z" fill="#000000" fill-opacity="0.09" />
           <path d="M -66,-9 C -56,-1 -39,-1 -18,-4" stroke="#000000" stroke-opacity="0.14" stroke-width="1.6" stroke-linecap="round" fill="none" />
           <path d="M 66,-9 C 56,-1 39,-1 18,-4" stroke="#000000" stroke-opacity="0.14" stroke-width="1.6" stroke-linecap="round" fill="none" />
-
           <path d="M -17,15 C -33,22 -49,26 -62,19" stroke="#000000" stroke-opacity="0.15" stroke-width="2.2" stroke-linecap="round" fill="none" />
           <path d="M 17,15 C 33,22 49,26 62,19" stroke="#000000" stroke-opacity="0.15" stroke-width="2.2" stroke-linecap="round" fill="none" />
           <path d="M -54,48 C -36,61 36,61 54,48" stroke="#000000" stroke-opacity="0.11" stroke-width="1.5" stroke-linecap="round" fill="none" />
-
           <path d="M -9,-32 C -11,-12 -14,2 -19,12 C -14,15 -9,14 -8,8 C -7,-6 -6,-20 -7,-32 Z" fill="#000000" fill-opacity="0.09" />
           <path d="M 9,-32 C 11,-12 14,2 19,12 C 14,15 9,14 8,8 C 7,-6 6,-20 7,-32 Z" fill="#000000" fill-opacity="0.09" />
           <path d="M -3.5,-28 C -2,-8 -3,5 0,14 C 3,5 2,-8 3.5,-28 Z" fill="#FFFFFF" fill-opacity="0.8" />
           <path d="M -16,13 C -11,21 11,21 16,13 C 9,18 -9,18 -16,13 Z" fill="#000000" fill-opacity="0.20" />
           <path d="M -13,13.5 C -10,16 -7,15.5 -5.5,14" stroke="#000000" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round" fill="none" />
           <path d="M 13,13.5 C 10,16 7,15.5 5.5,14" stroke="#000000" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round" fill="none" />
-
           <path d="M -22,57 C -10,61.5 10,61.5 22,57 C 10,59 -10,59 -22,57 Z" fill="#000000" fill-opacity="0.16" />
-
           <path d="M -8,-38 L -8,-48 C -22,-63 -46,-68 -61,-49 C -63,-45 -64,-40 -63,-36 C -59,-45 -47,-55 -30,-52 C -20,-50 -13,-44 -8,-38 Z" fill="#120C09" />
           <path d="M 8,-38 L 8,-48 C 22,-63 46,-68 61,-49 C 63,-45 64,-40 63,-36 C 59,-45 47,-55 30,-52 C 20,-50 13,-44 8,-38 Z" fill="#120C09" />
           <path d="M -12,-44 C -24,-56 -44,-59 -56,-46" stroke="#6B4A34" stroke-width="1.25" stroke-opacity="0.6" stroke-linecap="round" fill="none" />
           <path d="M 12,-44 C 24,-56 44,-59 56,-46" stroke="#6B4A34" stroke-width="1.25" stroke-opacity="0.6" stroke-linecap="round" fill="none" />
-
           <path d="M -48,-11 C -43,-22 -24,-23 -15,-13 C -23,-9 -39,-8 -48,-11 Z" fill="#050507" />
           <path d="M 48,-11 C 43,-22 24,-23 15,-13 C 23,-9 39,-8 48,-11 Z" fill="#050507" />
           <path d="M -50,-12 C -44,-24 -23,-25 -14,-14" stroke="#000000" stroke-opacity="0.22" stroke-width="1.15" stroke-linecap="round" fill="none" />
           <path d="M 50,-12 C 44,-24 23,-25 14,-14" stroke="#000000" stroke-opacity="0.22" stroke-width="1.15" stroke-linecap="round" fill="none" />
-
           <path d="M -1,24 C -7,28 -14,38 -23,41 C -36,44 -50,35 -58,18 L -53,18 C -46,31 -35,36 -25,33 C -17,30 -11,22 -3,19 Z" fill="#120C09" />
           <path d="M 1,24 C 7,28 14,38 23,41 C 36,44 50,35 58,18 L 53,18 C 46,31 35,36 25,33 C 17,30 11,22 3,19 Z" fill="#120C09" />
           <path d="M -8,26 C -16,35 -31,40 -46,32" stroke="#6B4A34" stroke-width="1.15" stroke-opacity="0.55" stroke-linecap="round" fill="none" />
           <path d="M 8,26 C 16,35 31,40 46,32" stroke="#6B4A34" stroke-width="1.15" stroke-opacity="0.55" stroke-linecap="round" fill="none" />
-
           <path d="M -19,44.5 C -8,45.5 8,45.5 19,44.5 C 8,47 -8,47 -19,44.5 Z" fill="#050507" />
-
           <path d="M -10.5,59 C -4,60.5 4,60.5 10.5,59 L 6.5,95 C 4,101 -4,101 -6.5,95 Z" fill="#120C09" />
           <path d="M -2.2,62 L -1.2,96 M 2.2,62 L 1.2,96" stroke="#6B4A34" stroke-width="1.1" stroke-opacity="0.5" stroke-linecap="round" fill="none" />
         </g>
@@ -170,8 +153,7 @@
       </g>
     </g>
 
-    <!-- Bespoke Vector Wordmark (V3NDETTAAA) -->
-    <g transform="translate(38, 128)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" fill="none">
+    <g transform="translate(40, 126)" stroke-width="2.4" stroke-linecap="square" stroke-linejoin="miter" fill="none">
       <path d="M 0,0 L 7.5,22 L 15,0" stroke="#BE123C" />
       <path d="M 24,0 L 38,0 L 38,11 L 27,11 M 38,11 L 38,22 L 24,22" stroke="#09090B" />
       <path d="M 48,22 L 48,0 L 63,22 L 63,0" stroke="#09090B" />
@@ -183,12 +165,12 @@
       <path d="M 190,22 L 197.5,0 L 205,22 M 193,15 L 202,15" stroke="#09090B" />
       <path d="M 214,22 L 221.5,0 L 229,22 M 217,15 L 226,15" stroke="#09090B" />
     </g>
-    <rect x="38" y="164" width="38" height="2" rx="1" fill="#BE123C" />
-    <text x="38" y="185" class="mono" font-size="11.5" fill="#52525B" letter-spacing="1.2">backend · systems · security</text>
+    <rect x="40" y="160" width="32" height="2" rx="1" fill="#BE123C" />
+    <text x="40" y="180" class="sans" font-size="12.5" font-weight="500" fill="#52525B" letter-spacing="0.2">Backend · Systems · Security</text>
 
-    <g text-anchor="end" class="mono">
-      <text x="862" y="146" font-size="11.5" fill="#18181B" letter-spacing="1"><tspan fill="#BE123C">★</tspan> 47   <tspan fill="#D4D4D8">/</tspan>   14 repos</text>
-      <text x="862" y="170" font-size="10.5" fill="#71717A" letter-spacing="1.2">arch · hyprland</text>
+    <g text-anchor="end" class="sans">
+      <text x="860" y="144" font-size="13" font-weight="600" fill="#18181B" letter-spacing="0.1"><tspan fill="#BE123C">★</tspan> 47  <tspan fill="#D4D4D8">·</tspan>  14 Repos</text>
+      <text x="860" y="166" font-size="12" font-weight="400" fill="#71717A" letter-spacing="0.2">Arch Linux · Hyprland</text>
     </g>
   </g>
 
