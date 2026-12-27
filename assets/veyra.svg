@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="432" height="288" viewBox="0 0 144 96">
+  <title>Veyra — Linux control center</title>
+  <style>
+    path { fill: #241838 }
+    text { fill: #4c4660 }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #fff0d3 }
+      text { fill: #d0c9de }
+    }
+    .short { display: none }
+    @media (max-width: 190px) {
+      .short { display: inline }
+      .long { display: none }
+      path { transform: translate(36.9px, 54px) scale(1.8) }
+    }
+  </style>
+  <image width="144" height="56" xlink:href="data:image/png;base64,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"/>
+  <path transform="translate(47.82 58) scale(1.24 1.32)" shape-rendering="crispEdges" d="M0 0H2V6H3V8H5V6H6V0H8V6H7V8H6V9H5V10H3V9H2V8H1V6H0ZM9 4H10V3H15V4H16V7H11V9H15V10H10V9H9ZM11 4V6H14V4ZM17 3H19V9H22V3H24V11H23V12H22V13H18V12H21V11H22V10H18V9H17ZM25 3H27V4H28V3H31V5H30V4H28V5H27V10H25ZM32 7H33V6H37V4H33V3H38V4H39V10H33V9H32ZM34 7V9H37V7Z"/>
+  <g text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-weight="500">
+    <text class="long" x="72" y="87" font-size="10">Linux control center</text>
+    <text class="short" x="72" y="93" font-size="16">Linux tools</text>
+  </g>
+</svg>

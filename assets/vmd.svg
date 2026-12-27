@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="432" height="288" viewBox="0 0 144 96">
+  <title>vmd — Markdown editor</title>
+  <style>
+    path { fill: #241838 }
+    text { fill: #4c4660 }
+    @media (prefers-color-scheme: dark) {
+      path { fill: #fff0d3 }
+      text { fill: #d0c9de }
+    }
+    .short { display: none }
+    @media (max-width: 190px) {
+      .short { display: inline }
+      .long { display: none }
+      path { transform: translate(49.5px, 54px) scale(1.8) }
+    }
+  </style>
+  <image width="144" height="56" xlink:href="data:image/png;base64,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"/>
+  <path transform="translate(56.5 58) scale(1.24 1.32)" shape-rendering="crispEdges" d="M0 3H2V7H3V8H4V7H5V3H7V7H6V9H5V10H2V9H1V7H0ZM8 3H12V4H13V3H16V4H17V10H15V4H14V5H13V7H12V5H11V4H10V10H8ZM18 4H19V3H23V0H25V10H19V9H18ZM20 4V9H23V4Z"/>
+  <g text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif" font-weight="500">
+    <text class="long" x="72" y="87" font-size="10">Markdown editor</text>
+    <text class="short" x="72" y="93" font-size="16">Markdown</text>
+  </g>
+</svg>

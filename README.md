@@ -1,64 +1,32 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/hero-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/hero-light.svg" />
-    <img alt="v3ndettaaa" src="./assets/hero-dark.svg" width="100%" />
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/v3ndettaaa?tab=repositories">
+  <a href="https://v3ndettaaa.github.io/">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="./assets/projects-dark.svg" />
-      <source media="(prefers-color-scheme: light)" srcset="./assets/projects-light.svg" />
-      <img alt="Projects" src="./assets/projects-dark.svg" width="100%" />
+      <source media="(prefers-color-scheme: dark)" srcset="./assets/night.svg">
+      <img src="./assets/sunset.svg" width="100%" alt="v3ndettaaa’s portfolio — a cat on a terminal overlooking Mount Damavand">
     </picture>
   </a>
 </p>
 
-<details>
-<summary><sub><code>+ more</code></sub></summary>
-<br />
-
-<!-- ARCHIVE:START -->
-| Repo | Description | Lang | Stars | Updated |
-| :--- | :--- | :--- | :---: | :---: |
-| **[veditor](https://github.com/v3ndettaaa/veditor)** | A fast, private PDF editor & annotator with pressure-sensitive ink, smart shape… | `TypeScript` | ★ 20 | Nov 2026 |
-| **[vmd](https://github.com/v3ndettaaa/vmd)** | An offline-first Markdown editor and reading workspace for Linux and desktop, fe… | `TypeScript` | ★ 0 | Nov 2026 |
-| **[vdf](https://github.com/v3ndettaaa/vdf)** | a pdf editor to use! | `JavaScript` | ★ 0 | Oct 2026 |
-| **[v3ndettaaa.github.io](https://github.com/v3ndettaaa/v3ndettaaa.github.io)** | Terminal-inspired portfolio site — v3ndettaaa.github.io | `CSS` | ★ 1 | Sep 2026 |
-| **[GetRidOfThem](https://github.com/v3ndettaaa/GetRidOfThem)** | a simple way to have your mental health | `JavaScript` | ★ 3 | Aug 2026 |
-| **[whoisaround](https://github.com/v3ndettaaa/whoisaround)** | who is around you? | `—` | ★ 1 | Jul 2026 |
-| **[Konkur-Helper](https://github.com/v3ndettaaa/Konkur-Helper)** | a simple maze planner for education | `Kotlin` | ★ 2 | Jul 2026 |
-| **[HaveAll](https://github.com/v3ndettaaa/HaveAll)** | have it all! | `Python` | ★ 19 | Jun 2026 |
-| **[ServerFlow](https://github.com/v3ndettaaa/ServerFlow)** | An all-in-one Telegram bot for automated VPS management, remote SSH deployments,… | `Python` | ★ 0 | Jun 2026 |
-| **[IranNetScanner](https://github.com/v3ndettaaa/IranNetScanner)** | All-in-one terminal network scanning and diagnostic tool for Iran's Internet env… | `Python` | ★ 0 | May 2026 |
-| **[TgProxBot](https://github.com/v3ndettaaa/TgProxBot)** | — | `Python` | ★ 0 | Aug 2025 |
-<!-- ARCHIVE:END -->
-
-</details>
+<h3 align="center">Hi, I’m V.</h3>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stats-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stats-light.svg" />
-    <img alt="Overview" src="./assets/stats-dark.svg" width="49.2%" />
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/langs-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/langs-light.svg" />
-    <img alt="Languages" src="./assets/langs-dark.svg" width="49.2%" />
-  </picture>
+  I build offline editors and Linux desktop tools.
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/stack-dark.svg" />
-    <source media="(prefers-color-scheme: light)" srcset="./assets/stack-light.svg" />
-    <img alt="Stack" src="./assets/stack-dark.svg" width="100%" />
-  </picture>
+  <a href="https://github.com/v3ndettaaa/veditor"><img width="32%" src="./assets/veditor.svg" alt="veditor — write and draw on PDFs with a pressure-sensitive pen"></a>
+  <a href="https://github.com/v3ndettaaa/veyra"><img width="32%" src="./assets/veyra.svg" alt="Veyra — manage Linux apps, fonts and system settings"></a>
+  <a href="https://github.com/v3ndettaaa/vmd"><img width="32%" src="./assets/vmd.svg" alt="vmd — write and preview Markdown offline"></a>
 </p>
 
 <p align="center">
-  <img alt="Contributions" src="https://raw.githubusercontent.com/v3ndettaaa/v3ndettaaa/snake-output/snake.svg" width="100%" />
+  <a href="https://v3ndettaaa.github.io/">Portfolio</a>
+  &nbsp; ✦ &nbsp;
+  <a href="https://github.com/v3ndettaaa?tab=repositories">All repositories</a>
+</p>
+
+<p align="center">
+  <img width="100%" src="./assets/skyline.svg" alt="My past year on GitHub. Each column is a week, from Sunday at the top to Saturday at the bottom. Brighter windows mean more contributions.">
+  <br>
+  <sub>One window per day. More contributions, brighter lights. &nbsp; <a href="./scripts/README.md">Light&nbsp;up&nbsp;your&nbsp;own&nbsp;skyline</a></sub>
 </p>

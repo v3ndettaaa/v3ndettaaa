@@ -1,0 +1,32 @@
+name: Light the skyline
+
+on:
+  schedule:
+    - cron: "17 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+      - name: Read the public contribution calendar
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/skyline.py
+      - name: Save changed lights
+        run: |
+          if git diff --quiet -- assets/skyline.svg; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/skyline.svg
+          git commit -m "Refresh contribution skyline"
+          git push
